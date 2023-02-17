@@ -65,4 +65,18 @@ mkdir makes a new directory.
 5. git clear: git clear is used to clear the terminal in git.
 
 6. **ls -a**: This is command is used to view all files including hidden files in directory.
+
 ![image](https://user-images.githubusercontent.com/109821019/219635986-c4edd087-b15c-42ab-a494-2e2e1f4f39e3.png)
+
+7. git .ignore: the term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that already tracked by Git. Sometimes you don't want to send the files to Git service like GitHub. We can specify files in Git to ignore.
+we have to write *.fileextension in .gitignore file.
+Implementation:
+in first command it shows .txt file is untracked.
+
+![image](https://user-images.githubusercontent.com/109821019/219659761-59f8db4d-36e8-4699-b843-937c4b4e18ed.png)
+
+
+after adding `*.txt`in .gitignore file it doesn't shows .txt file as untracked.
+
+![image](https://user-images.githubusercontent.com/109821019/219660200-a0d0ba86-f300-47c1-9f0e-24e3c75e2859.png)
+
