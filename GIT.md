@@ -63,3 +63,6 @@ mkdir makes a new directory.
 ![image](https://user-images.githubusercontent.com/109821019/219626328-f457e372-53c8-4a0e-9c1c-ce27ae8e810e.png)
 
 5. git clear: git clear is used to clear the terminal in git.
+
+6. **ls -a**: This is command is used to view all files including hidden files in directory.
+![image](https://user-images.githubusercontent.com/109821019/219635986-c4edd087-b15c-42ab-a494-2e2e1f4f39e3.png)
