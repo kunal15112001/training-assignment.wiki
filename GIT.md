@@ -39,6 +39,7 @@ System
 Some basic commands used with git config:
 `git config --global user.name "Kunal Bhade"`
 `git config --global user.email "kunalbhade2@gmail.com"`
+
 ![image](https://user-images.githubusercontent.com/109821019/219621856-faf1fadf-3081-46cb-a8db-2517ba4b02c9.png)
 
 Use global to set the username and e-mail for every repository on your computer. If you want to set the username/e-mail for just the current repo, you can remove global.
