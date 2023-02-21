@@ -24,6 +24,22 @@ Why to use git for your Organization:-
 4. Faster release: Frequent changes enhance the speed of release cycle and promotes agile workflow.
 5. Git repository: it is a virtual storage of your project. It allows saving version of your code which can be accessed when needed.
 
+**GIT file Stage:-**
+1. Untracked files: Those files for which are not added on git  and git is not aware of those file but are available locally.
+
+![image](https://user-images.githubusercontent.com/109821019/220329167-4cf57d4b-42a6-467c-89d9-f90faca8cca9.png)
+
+
+2. Unmodified: Files that are part of our git repository but we have not done any changes on that are Unmodified files. 
+
+
+3. Modified: after changes in unmodified file it will treated as Modified files.
+
+![image](https://user-images.githubusercontent.com/109821019/220333010-5b6d2558-8e51-4cda-b8e8-039dbfe6f93d.png)
+
+4. Staged: After adding files to git it is available in staged area.
+![image](https://user-images.githubusercontent.com/109821019/220323337-9ad31d97-ac2e-4115-8aab-4613548c8706.png)
+
 **GIT commands:-**
 
 1. git version:-To check if git is installed.
@@ -68,15 +84,52 @@ mkdir makes a new directory.
 
 ![image](https://user-images.githubusercontent.com/109821019/219635986-c4edd087-b15c-42ab-a494-2e2e1f4f39e3.png)
 
-7. git .ignore: the term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that already tracked by Git. Sometimes you don't want to send the files to Git service like GitHub. We can specify files in Git to ignore.
-we have to write *.fileextension in .gitignore file.
+7. git init: This command is used to initialize an empty repository in git.
+
+![image](https://user-images.githubusercontent.com/109821019/220330859-9acf9364-9be8-413e-9867-fa56164abdd1.png)
+
+
+8. git add -A : This is to add all files to stage area.
+
+![image](https://user-images.githubusercontent.com/109821019/220329536-d6cea310-3290-4b0f-87a9-1a5c7dd2c3f6.png)
+
+9. git status: The git status command displays the state of the working directory and the staging area.
+
+![image](https://user-images.githubusercontent.com/109821019/220330739-22bed9a1-5797-439f-bfac-80f4817489b8.png)
+
+11. git commit: Git considers each commit change point or "save point". It is a point in the project you can go back to if you find a bug, or want to make a change. When we commit , we should always include a message.
+`git commit`
+
+![image](https://user-images.githubusercontent.com/109821019/220343027-16244c2e-6783-4187-a5ed-4cc248743878.png)
+
+12. git log: Git log is a utility tool to review and read a history of everything that happens to a repository.
+
+![image](https://user-images.githubusercontent.com/109821019/220341872-55cb1bea-8963-444e-bf85-24a5028d1647.png)
+
+13. git branch: The git branch command allows you to create, list, rename and delete branches.
+
+![image](https://user-images.githubusercontent.com/109821019/220346097-de884357-079f-4edf-a9c8-7623c574961b.png)
+
+14. git checkout: The git checkout command is used to switch between branches in a repository.
+using `git checkout branchname`
+
+![image](https://user-images.githubusercontent.com/109821019/220344567-8f1ca7f7-2daf-4f37-a623-44a650a7f145.png)
+
+14.1. git checkout also matches file from last commit.
+
+![image](https://user-images.githubusercontent.com/109821019/220345636-ed760efb-1aa5-48e3-9c97-29b9fc6a48e2.png)
+
+15. git .ignore: the term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that already tracked by Git. Sometimes you don't want to send the files to Git service like GitHub. We can specify files in Git to ignore.
+we have to write *.file extension in .gitignore file.
+
 Implementation:
 in first command it shows .txt file is untracked.
 
 ![image](https://user-images.githubusercontent.com/109821019/219659761-59f8db4d-36e8-4699-b843-937c4b4e18ed.png)
 
-
 after adding `*.txt`in .gitignore file it doesn't shows .txt file as untracked.
 
 ![image](https://user-images.githubusercontent.com/109821019/219660200-a0d0ba86-f300-47c1-9f0e-24e3c75e2859.png)
 
+16. git 
+17.
