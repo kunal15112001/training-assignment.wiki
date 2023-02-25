@@ -151,6 +151,7 @@ after adding `*.txt`in .gitignore file it doesn't shows .txt file as untracked.
 
 ![image](https://user-images.githubusercontent.com/109821019/221352509-24598eae-c96f-4746-b364-655e743446df.png)
 
-17. Merge Conflicts: A conflict arises when two separate branches have made edits to the same line in a file, or when a file has been deleted in one branch but edited in the other
+17. Merge Conflicts: When two branches are trying to merge, and both are edited at the same time and in the same file, Git won't be able to identify which version is to take for changes. Such a situation is called merge conflict. If such a situation occurs, it stops just before the merge commit so that you can resolve the conflicts manually.
+
 
 
