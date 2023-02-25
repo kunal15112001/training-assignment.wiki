@@ -131,5 +131,26 @@ after adding `*.txt`in .gitignore file it doesn't shows .txt file as untracked.
 
 ![image](https://user-images.githubusercontent.com/109821019/219660200-a0d0ba86-f300-47c1-9f0e-24e3c75e2859.png)
 
-16. git 
-17.
+16. git Diff: Diff command is used in git to track the difference between the changes made on file. Diff command takes two inputs and reflects difference between them.
+
+![image](https://user-images.githubusercontent.com/109821019/221349389-22b31856-9ef0-4797-9f10-db7fa5f2c13f.png)
+
+16.1 git diff head: This command is to check the changes in repository and working area.
+
+![image](https://user-images.githubusercontent.com/109821019/221349816-365f0628-caee-44af-ac2b-400ff3c4427c.png)
+
+17. git delete branch: Command is to delete the branch you want.
+`git branch -d branch name`
+
+![image](https://user-images.githubusercontent.com/109821019/221351949-5cb3a17f-8c30-422c-8940-ecd64938120b.png)
+
+18.git merge: git merge command lets you take the independent lines of development created by git branch and integrate them into a single branch. 
+
+![image](https://user-images.githubusercontent.com/109821019/221351914-8210febd-cc72-4ef5-9bea-23b35a1f1382.png)
+
+
+![image](https://user-images.githubusercontent.com/109821019/221352509-24598eae-c96f-4746-b364-655e743446df.png)
+
+17. Merge Conflicts: A conflict arises when two separate branches have made edits to the same line in a file, or when a file has been deleted in one branch but edited in the other
+
+
