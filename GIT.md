@@ -151,6 +151,29 @@ It will be used as follows:
 
  ![image](https://user-images.githubusercontent.com/109821019/221488932-6d606b59-b819-4ae6-8e0b-d977f68afe4e.png)
 
+
+## Gitlab vs Github
+
+<html>
+<body>
+<!--StartFragment-->
+
+Parameters | GitLab | GitHub
+-- | -- | --
+Defination | Web based Devops lifecycle tool that provides a git repository manager. | Web based hosting service for version control using Git.
+Developed by | GitLab was developed by Dmitriy Zaporozhets and Valery Sizov. | GitHub was developed by Chris Wanstrath, Tom Preston-Werner, P. J. Hyett, and Scott Chacon.
+Launched in | GitLab was developed in 2011. | GitHub was developed in 2008.
+Written in | Ruby, GO and Vue.jst | Ruby
+Owned by | Gitlab.inc | Microsoft
+Security | Gitlab is More Secure | Github is Less Secure
+Open-sourced | GitLab is open-source for community edition. | GitHub is not open source.
+Public Repository | It allows users to make public repository. | It allows users to have unlimited free repository.
+Private Repository | GitLab also provides free private repository. | GitHub allows users to have free private repository but with a maximum of three collaborators.
+
+<!--EndFragment-->
+</body>
+</html>
+
 ## Common git Commands:
 1. git version:-To check if git is installed.
 `git --version`
