@@ -202,6 +202,46 @@ Command to check the stored stashes:
 
 `git stash list`
 
+Git Stash Apply
+You can re-apply the changes that you just stashed by using the git stash command. To apply the commit, use the git stash command, followed by the apply option. It is used as:
+
+`git stash apply`
+
+Git Stash Clear
+The git stash clear command allows deleting all the available stashes at once. To delete all the available stashes:
+
+`git stash clear`
+
+## Git remote
+
+The git remote command lets you create, view, and delete connections to other repositories. Remote connections are more like bookmarks rather than direct links into other repositories. Instead of providing real-time access to another repository,
+
+![image](https://user-images.githubusercontent.com/109821019/221861565-2708914e-a430-4b0f-b1c9-c42fd3526ef4.png)
+
+To check the configuration of the remote server, run the git remote command. The git remote command allows accessing the connection between remote and local. 
+`git remote`
+
+git Remote Add
+When we fetch a repository implicitly, git adds a remote for the repository. Also, we can explicitly add a remote for a repository. We can add a remote as a shot nickname or short name. To add remote as a short name, follow the below command:
+
+`git remote add <short name><remote URL> `
+
+## Pull and Push
+
+The pull command is used to access the changes (commits)from a remote repository to the local repository. It updates the local branches with the remote-tracking branches. Remote tracking branches are branches that have been set up to push and pull from the remote repository. 
+Command for Pull:
+`git pull  `
+
+Push:
+The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing
+
+Command
+git push <remote> <branch>
+
+git push <remote> --force
+
+git push <remote> --all
+
 ## Gitlab vs Github
 
 <html>
@@ -223,6 +263,14 @@ Private Repository | GitLab also provides free private repository. | GitHub allo
 <!--EndFragment-->
 </body>
 </html>
+
+## Pull Request
+Pull requests are a GitHub and Bitbucket-specific feature that offers an easy, web-based way to submit your work, alternately called “patches,” to the project. The name “pull request” comes from the idea that you’re requesting the project to “pull” changes from your fork. You initiate a pull request when you’re ready to begin merging new changes in the code to the project’s main repository. You’re informing the rest of the project team about your intentions. This request allows the team to discuss and review the suggested changes, perhaps even adding follow-up commits, before the changes are merged with the base branch.
+
+## Forking
+The Forking Workflow is fundamentally different than other popular Git workflows. Instead of using a single server-side repository to act as the “central” codebase, it gives every developer their own server-side repository. This means that each contributor has not one, but two Git repositories: a private local one and a public server-side one. The Forking Workflow is most often seen in public open source projects.
+
+The main advantage of the Forking Workflow is that contributions can be integrated without the need for everybody to push to a single central repository. Developers push to their own server-side repositories, and only the project maintainer can push to the official repository. This allows the maintainer to accept commits from any developer without giving them write access to the official codebase.
 
 ## Common git Commands:
 1. git version:-To check if git is installed.
@@ -262,15 +310,4 @@ mkdir makes a new directory.
 7. git status: The git status command displays the state of the working directory and the staging area.
 
 ![image](https://user-images.githubusercontent.com/109821019/220330739-22bed9a1-5797-439f-bfac-80f4817489b8.png)
-
-
-
-
-
-
-
-
-
-
-
 
