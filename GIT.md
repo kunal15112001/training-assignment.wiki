@@ -151,6 +151,56 @@ It will be used as follows:
 
  ![image](https://user-images.githubusercontent.com/109821019/221488932-6d606b59-b819-4ae6-8e0b-d977f68afe4e.png)
 
+## Reset
+reset is the command we use when we want to move the repository back to a previous commit, discarding any changes made after that commit or
+git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.
+
+`git reset HEAD <filename>`
+
+`git reset HEAD~1`
+
+Command to Reset all the staging file
+`git reset --mixed OR git reset`
+
+HEAD~1 here means that we are going to remove the topmost commit or the latest commit that we have done.
+We cannot remove a specific commit with the help of git reset ,
+
+## git revert
+git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.
+
+`git revert <commit id of the commit that needs to be removed>`
+
+Using git revert we can undo any commit , not like git reset where we could just remove “n” recent commits.
+
+## Cherry Pick
+Cherry-picking in Git stands for applying some commit from one branch into another branch. In case you made a mistake and committed a change into the wrong branch, but do not want to merge the whole branch. You can revert the commit and apply it on another branch.
+
+![image](https://user-images.githubusercontent.com/109821019/221854913-5abd9e92-fe8c-4663-81c8-977b0763296d.png)
+
+`git cherry-pick <commit id>  `
+
+## Merge conflicts
+Git can handle most merges on its own with automatic merging features. A conflict arises when two separate branches have made edits to the same line in a file, or when a file has been deleted in one branch but edited in the other. Conflicts will most likely happen when working in a team environment.
+
+When two branches are trying to merge, and both are edited at the same time and in the same file, Git won't be able to identify which version is to take for changes. Such a situation is called merge conflict. If such a situation occurs, it stops just before the merge commit so that you can resolve the conflicts manually.
+
+## Stashing
+Stashing
+Sometimes you want to switch the branches, but you are working on an incomplete part of your current project. You don't want to make a commit of half-done work. Git stashing allows you to do so. The git stash command enables you to switch branches without committing the current branch.
+
+![image](https://user-images.githubusercontent.com/109821019/221857917-b589e125-63f9-4d26-9cab-36f85c3f8207.png)
+
+`git stash`
+
+Git Stash Save (Saving Stashes with the message):
+In Git, the changes can be stashed with a message. To stash a change with a message, run the below command:
+
+`git stash save "<Stashing Message>"`  
+
+Git Stash List (Check the Stored Stashes)
+Command to check the stored stashes:
+
+`git stash list`
 
 ## Gitlab vs Github
 
