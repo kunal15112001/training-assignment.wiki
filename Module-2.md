@@ -26,11 +26,11 @@ Java is a secure language that ensures that programs cannot gain access to memor
 
 ### Simple Java Program:
 
-`class Simple{  `
-    `public static void main(String args[]){  `
-     `System.out.println("Hello Java");  `
-    `}  `
-`}  `
+class Simple{  
+    public static void main(String args[]){  
+     System.out.println("Hello Java");  
+    } 
+} 
 
 class keyword is used to declare a class in Java.
 
@@ -242,11 +242,25 @@ public class ExampleClass {
 Arrays, Enums
 Arrays are used in Java to store a collection of elements of the same type. Arrays in Java are objects, and they can be of any primitive or reference type. Enums, short for enumerations, are a special data type in Java that allows you to define a set of named constants.
 
+There are two types of array.
+Single Dimensional Array
+
+class array{
+public static void main(String args[]){
+int a[]=new int[3];//declaration and instantiation a[0]=10;//initialization a[1]=20; a[2]=70;
+//traversing array
+for(int i=0;i<a.length;i++)//length is the property of array
+System.out.println(a[i]);
+}}
+
+Multidimensional Array
+int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
+
 Example:
-
-
 int[] intArray = new int[10];
 String[] stringArray = {"Apple", "Banana", "Grapes"};
+
+
 enum ExampleEnum {
     ONE, TWO, THREE
 }
@@ -255,7 +269,6 @@ Naming Conventions
 Naming conventions are important in Java to make code more readable and maintainable. In general, class names should start with a capital letter, and variable and method names should start with a lowercase letter. Also, names should be descriptive and avoid abbreviations.
 
 Example:
-
 public class ExampleClass {
     private int exampleVariable;
     public void exampleMethod() {
