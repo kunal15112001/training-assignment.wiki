@@ -61,12 +61,13 @@ class Encapsulate {
 	// private variable geekName
 	public void setName(String newName)
 	{
-		geekName = newName;
+		Name = newName;
 	}
-
 	// set method for roll to access
 	// private variable geekRoll
-	public void setRoll(int newRoll) { geekRoll = newRoll; }
+	public void setRoll(int newRoll) {
+       Roll = newRoll;
+  }
 }
 
 public class TestEncapsulation {
@@ -75,14 +76,14 @@ public class TestEncapsulation {
 		Encapsulate obj = new Encapsulate();
 
 		// setting values of the variables
-		obj.setName("Harsh");
-		obj.setAge(19);
-		obj.setRoll(51);
+		obj.setName("Kunal");
+		obj.setAge(22);
+		obj.setRoll(01);
 
 		// Displaying values of the variables
-		System.out.println("Geek's name: " + obj.getName());
-		System.out.println("Geek's age: " + obj.getAge());
-		System.out.println("Geek's roll: " + obj.getRoll());
+		System.out.println("name: " + obj.getName());
+		System.out.println("age: " + obj.getAge());
+		System.out.println("roll: " + obj.getRoll());
 
 		// Direct access of geekRoll is not possible
 		// due to encapsulation
@@ -95,17 +96,17 @@ public class TestEncapsulation {
 Inheritance is the mechanism by which one class can be derived from another class, inheriting all of its properties and methods. The class that is being derived from is called the parent class or superclass, and the class that is being derived is called the child class or subclass. In Java, inheritance is achieved using the extends keyword. 
 For example:
 
-class Animal{  
-void eat(){System.out.println("eating...");}  
+class Animal{ 
+void eat(){System.out.println("eating...");} 
 }  
 class Dog extends Animal{  
 void bark(){System.out.println("barking...");}  
 }  
-class TestInheritance{  
+class TestInheritance{ 
 public static void main(String args[]){  
 Dog d=new Dog();  
-d.bark();  
-d.eat();  
+d.bark();  `
+d.eat(); 
 }}  
 
 Output:
@@ -116,28 +117,76 @@ eating...
 The word polymorphism means having many forms. In simple words, we can define polymorphism as the ability of a message to be displayed in more than one form. In Java, polymorphism is achieved through the use of interfaces and inheritance.
 
 One common example of polymorphism in Java is method overloading. Method overloading allows multiple methods with the same name but different parameter lists to coexist in a class. This means that a method can be called with different arguments, and the appropriate method will be selected and executed. Example:
-public class Calculator {
-    public int add(int a, int b) {
-        return a + b;
-    }
-    
-    public double add(double a, double b) {
-        return a + b;
-    }
+import java.io.*;
+
+class MethodOverloadingEx {
+
+	static int add(int a, int b)
+	{
+	return a + b;
+	}
+
+	static int add(int a, int b, int c)
+	{
+		return a + b + c;
+	}
+
+	public static void main(String args[])
+	{
+		System.out.println("add() with 2 parameters");
+		System.out.println(add(4, 6));
+		
+		System.out.println("add() with 3 parameters");
+		System.out.println(add(4, 6, 7));
+	}
 }
-In the example, we have a Calculator class that defines two add() methods. One takes two int parameters, and the other takes two double parameters. When we call the add() method with int parameters, the first method will be called, and when we call it with double parameters, the second method will be called. This is an example of polymorphism because the same method name is being used to perform different operations, depending on the types of the arguments.
+Output
+add() with 2 parameters
+10
+add() with 3 parameters
+17
+
 Another common example of polymorphism in Java is method overriding. Method overriding occurs when a subclass provides its own implementation of a method that is already defined in its superclass. When a method is called on an object of the subclass, the subclass's implementation of the method will be executed instead of the superclass's implementation. Here's an example:
+import java.io.*;
 
-public class Animal {
-    public void makeSound() {
-        System.out.println("Animal is making a sound...");
-    }
+class Animal {
+
+	void eat()
+	{
+		System.out.println("eat() method of base class");
+		System.out.println("eating.");
+	}
 }
 
-public class Dog extends Animal {
-    @Override
-    public void makeSound() {
-        System.out.println("Dog is barking...");
-    }
+class Dog extends Animal {
+
+	void eat()
+	{
+		System.out.println("eat() method of derived class");
+		System.out.println("Dog is eating.");
+	}
 }
-=In above example, we have an Animal class with a makeSound() method, and a Dog class that overrides the makeSound() method to provide its own implementation. When we call the makeSound() method on a Dog object, the Dog class's implementation of the method will be executed, instead of the Animal class's implementation. This is another example of polymorphism, because the same method name is being used to perform different operations, depending on the type of the object.
+
+class MethodOverridingEx {
+
+	public static void main(String args[])
+	{
+		Dog d1 = new Dog();
+		Animal a1 = new Animal();
+
+		d1.eat();
+		a1.eat();
+
+		Animal animal = new Dog();
+		// eat() method of animal class is overridden by
+		// base class eat()
+		animal.eat();
+	}
+}
+Output
+eat() method of derived class
+Dog is eating.
+eat() method of base class
+eating.
+eat() method of derived class
+Dog is eating.
