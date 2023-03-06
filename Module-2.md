@@ -26,3 +26,5 @@ Java is more dynamic compared to C and C++. It can adapt to its evolving environ
 7. Secure
 Java is a secure language that ensures that programs cannot gain access to memory locations without authorization. It has access modifiers to check memory access. It does not allow programmers to explicitly create pointers.
 
+
+
