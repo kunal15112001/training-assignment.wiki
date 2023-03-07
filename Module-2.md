@@ -26,11 +26,8 @@ Java is a secure language that ensures that programs cannot gain access to memor
 
 ### Simple Java Program:
 
-class Simple{  
-    public static void main(String args[]){  
-     System.out.println("Hello Java");  
-    } 
-} 
+![image](https://user-images.githubusercontent.com/109821019/223326096-d9669b67-6ba7-446e-8950-14ff3ca041a4.png)
+
 
 class keyword is used to declare a class in Java.
 
@@ -47,6 +44,7 @@ String[] args or String args[] is used for command line argument.
 System.out.println() is used to print statement. Here, System is a class, out is an object of the PrintStream class, println() is a method of the PrintStream class.
 
 To compile: | javac Simple.java
+
 To execute: | java Simple
 
 ## Data Types:
@@ -124,27 +122,18 @@ double -> float -> long -> int -> char -> short -> byte
 ### Widening Casting
 Widening casting is done automatically when passing a smaller size type to a larger size type:
 Example
-public class Main {
-  public static void main(String[] args) {
-    int myInt = 9;
-    double myDouble = myInt; // Automatic casting: int to double
-    System.out.println(myInt);      // Outputs 9
-    System.out.println(myDouble);   // Outputs 9.0
-  }
-}
+
+![image](https://user-images.githubusercontent.com/109821019/223326257-9dac2c99-69d0-4301-8db0-b66a292ca95d.png)
+
 
 ### Narrowing casting
 Narrowing casting must be done manually by placing the type in parentheses in front of the value:
 
-Example[Get your own Java Server](https://www.w3schools.com/spaces/)
-public class Main {
-  public static void main(String[] args) {
-    double myDouble = 9.78d;
-    int myInt = (int) myDouble; // Manual casting: double to int
+Example:
 
-    System.out.println(myDouble);   // Outputs 9.78
-    System.out.println(myInt);      // Outputs 9
-  }
+![image](https://user-images.githubusercontent.com/109821019/223326353-52a94ebc-2feb-4f3d-b527-995dc1e1b480.png)
+
+
 
 Declarations and Access Controls
 In Java, declarations and access controls are used to specify the visibility and scope of various components of a program, such as classes, interfaces, methods, and variables.
@@ -159,119 +148,75 @@ Protected: The access level of a protected modifier is within the package and ou
 Public: The access level of a public modifier is everywhere. It can be accessed from within the class, outside the class, within the package and outside the package.
 Example:
 
-public class Hello{
-    private int demo;
-    public void exampleMethod() {
-    }
-}
+![image](https://user-images.githubusercontent.com/109821019/223326481-718c59e7-d6cd-4703-a6ae-fc1b0b432699.png)
+
 
 Declare Classes
 In Java, a class is a blueprint or template for creating objects that define the properties and behaviors of the objects. A class can contain fields, methods, constructors, and other components that define its behavior. To declare a class in Java, use the class keyword followed by the class name.
 
 Example:
-public class Car {
-    private String model;
-    private int year;
-    public void start() {
-        //method body here
-    }
-}
+
+![image](https://user-images.githubusercontent.com/109821019/223326572-2b678bf2-444d-418e-a54a-e08a0a85edba.png)
+
 
 Declare Interfaces
 In Java, an interface is a collection of abstract methods and constants that define a contract between two or more components of a program. Interfaces are used to establish a common protocol that components can use to communicate with each other. To declare an interface in Java, use the interface keyword followed by the interface name.
 
 Example:
 
-public interface Animal {
-    public void move();
-    public void eat();
-}
+![image](https://user-images.githubusercontent.com/109821019/223326614-0b941ec2-6e7a-43cc-9b80-442495499774.png)
+
 
 Declare Class Members
 In Java, class members are the variables, methods, constructors, and other components that define the behavior of a class. Class members can be declared using various access modifiers, such as public, private, and protected.
 
 Example:
-public class Hello {
-    private int Variable;
-    public void Method() {
-        //method body here
-    }
-}
+
+![image](https://user-images.githubusercontent.com/109821019/223326682-120e960b-6e77-4a78-aa58-a71167fafd9c.png)
+
 
 Constructors, Deconstructors
 In Java, a constructor is a special method that is used to initialize objects of a class. Constructors are called when an object is created and can be used to set the initial values of the object's fields. Java does not have a built-in deconstructor, but it does have a garbage collector that automatically frees memory when an object is no longer needed.
 
 Example:
 
-public class Student {
-    private String name;
-    private String class;
-    private int age;
-    public Car(String name, String class, int age) {
-        this.name=name;
-        this.class=class;
-        this.age=age;
-    }
-}
+![image](https://user-images.githubusercontent.com/109821019/223326747-fbfe022d-7d9a-4fb5-b5e9-8983bb0fd2dc.png)
+
 
 Access Modifiers (Public, Private, Protected)
 In Java, access modifiers are used to control the visibility and accessibility of class members. The three access modifiers in Java are public, private, and protected. Public members are accessible to all classes, private members are only accessible within the same class, and protected members are accessible within the same package and in subclasses.
 
 Example:
 
-public class ExampleClass {
-    private int exampleVariable;
-    public void exampleMethod() {
-        //method body here
-    }
-}
-Initialization Blocks
-In Java, initialization blocks are used to initialize class variables and instance variables. Initialization blocks are executed before the constructors of the class 
+![image](https://user-images.githubusercontent.com/109821019/223326860-13ac5069-7dca-4f46-b75f-9432bb17ab2f.png)
 
-public class ExampleClass {
-    private static int exampleStaticVariable;
-    private int exampleInstanceVariable;
-    static {
-        exampleStaticVariable = 0;
-    }
-    {
-        exampleInstanceVariable = 0;
-    }
-}
+
+Initialization Blocks
+Instance Initializer block is used to initialize the instance data member. It run each time when object of the class is created.
+
 
 Arrays, Enums
-Arrays are used in Java to store a collection of elements of the same type. Arrays in Java are objects, and they can be of any primitive or reference type. Enums, short for enumerations, are a special data type in Java that allows you to define a set of named constants.
-
+Arrays are used in Java to store a collection of elements of the same type. Arrays in Java are objects, and they can be of any primitive or reference type. 
 There are two types of array.
 Single Dimensional Array
 
-class array{
-public static void main(String args[]){
-int a[]=new int[3];//declaration and instantiation a[0]=10;//initialization a[1]=20; a[2]=70;
-//traversing array
-for(int i=0;i<a.length;i++)//length is the property of array
-System.out.println(a[i]);
-}}
+![image](https://user-images.githubusercontent.com/109821019/223327981-ee493a96-b3a2-4753-b544-447f3d7a5ed3.png)
+
 
 Multidimensional Array
+
 int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
 
+Enums, short for enumerations, are a special data type in Java that allows you to define a set of named constants.
 Example:
-int[] intArray = new int[10];
-String[] stringArray = {"Apple", "Banana", "Grapes"};
 
+![image](https://user-images.githubusercontent.com/109821019/223328324-23075a3e-1279-42e9-87d8-64780d69ebd9.png)
 
-enum ExampleEnum {
-    ONE, TWO, THREE
-}
 
 Naming Conventions
 Naming conventions are important in Java to make code more readable and maintainable. In general, class names should start with a capital letter, and variable and method names should start with a lowercase letter. Also, names should be descriptive and avoid abbreviations.
 
 Example:
-public class ExampleClass {
-    private int exampleVariable;
-    public void exampleMethod() {
-        //method body here
-    }
-}
+
+![image](https://user-images.githubusercontent.com/109821019/223328456-9a6b3108-70dd-4a25-93d7-bb4bf0af46f0.png)
+
