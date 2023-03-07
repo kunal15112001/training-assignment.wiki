@@ -183,10 +183,11 @@ class MethodOverridingEx {
 		animal.eat();
 	}
 }
+
 Output
-eat() method of derived class
-Dog is eating.
-eat() method of base class
-eating.
-eat() method of derived class
-Dog is eating.
+>eat() method of derived class
+>Dog is eating.
+>eat() method of base class
+>eating.
+>eat() method of derived class
+>Dog is eating.
