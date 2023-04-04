@@ -835,12 +835,3 @@ We can create our own exceptions that are derived classes of the Exception class
     `// Code that handles the exception`
 
 `}`
-
-
-## Strings
-Strings in Java are used to represent a sequence of characters. In Java, strings are objects of the String class. Strings are immutable, which means that once a string object is created, its value cannot be changed.
-
-
-String, StringBuilder and StringBuffer.
-String manipulation and various methods on String class.
-String and Memory
