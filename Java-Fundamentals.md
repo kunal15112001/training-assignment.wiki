@@ -505,7 +505,25 @@ Code:
 }`
 
 
-## Control Flow Statements
+## Control Flow Statements:
+
+Java compiler executes the code from top to bottom. The statements in the code are executed according to the order in which they appear. Java provides statements that can be used to control the flow of Java code. Such statements are called control flow statements.
+
+Java provides three types of control flow statements.
+
+1. Decision Making statements :
+Decision-making statements decide which statement to execute and when. Decision-making statements evaluate the Boolean expression and control the program flow depending upon the result of the condition provided. There are two types of decision-making statements in Java, i.e., If statement and switch statement.
+* if statements:
+"if" statement is used to evaluate a condition. The control of the program is diverted depending upon the specific condition. The condition of the If statement gives a Boolean value, either true or false.
+
+
+
+* switch statement
+2. Loop statements
+* do while loop
+* while loop
+* for loop
+* for-each loop
 
 
 
