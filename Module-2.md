@@ -230,8 +230,11 @@ Syntax- objectName instanceOf className;
 Here, if objectName is an instance of className, the operator returns true. Otherwise, it returns false.
 
 `class Simple{  
+
  public static void main(String args[]){  
+
  Simple s=new Simple();  
+
  System.out.println(s instanceof Simple1);//true  
  }  
 }  `
@@ -241,30 +244,9 @@ In Java, conditional operators check the condition and decides the desired resul
 
 ### Types of Conditional Operator
 There are three types of the conditional Operators:
+Conditional AND,
+Conditional OR, Ternary Operator
 
-Conditional AND
-Conditional OR
-Ternary Operator
-<tbody><tr>
-<th>Operator</th>
-<th>Symbol</th>
-</tr>
-<tr>
-<td>Conditional or Logical AND</td>
-<td>&amp;&amp;</td>
-</tr>
-<tr>
-<td>Conditional or Logical OR</td>
-<td>||</td>
-</tr>
-<tr>
-<td>Ternary Operator</td>
-<td>?:</td>
-</tr>
-</tbody>
-
-### Conditional AND:
-The operator is applied between two Boolean expressions. It is denoted by the two AND operators (&&). It returns true if and only if both expressions are true, else returns false.
 <table class="alt">
 <tbody><tr>
 <th>Operator</th>
@@ -283,6 +265,57 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 <td>?:</td>
 </tr>
 </tbody></table>
+
+
+### Conditional AND:
+The operator is applied between two Boolean expressions. It is denoted by the two AND operators (&&). It returns true if and only if both expressions are true, else returns false.
+
+<table class="alt">
+<tbody><tr>
+<th>Expression1</th>
+<th>Expression2</th>
+<th>Expression1 &amp;&amp; Expression2</th>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+</tbody></table>
+
+`      public class AndExample {
+
+         public static void main(String args[]) {
+
+              int age = 17;
+
+              string gender = "Female";
+
+               if((13<=age<=18) && (gender==female)){
+                  System.out.println("Teenage girl" );
+                }else{
+                  System.out.println("Boy" );
+               }
+             
+              
+             }
+        }
+`
 
 
 ### Conditional OR:
@@ -321,5 +354,10 @@ ternary operator (? :) consists of three operands. It is used to evaluate Boolea
 
 Syntax:
 variable = (condition) ? expression1 : expression2  
+
+![image](https://user-images.githubusercontent.com/109821019/229687750-3c7fdae6-2d46-40d0-9fbe-2fd69940f317.png)
+
+
 ### Logical:
+
 ### Arithmetic:
