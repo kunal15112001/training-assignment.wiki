@@ -734,3 +734,15 @@ Example:
    }`
 
 Output: 0 1 3 4 5 6 7 8 9 
+
+
+## Exceptions
+
+An exception is an event, which occurs during the execution of a program, that disrupts the normal flow of the program's instructions. 
+
+**Exception Handling**: An exception is an error event that can happen during the execution of a program and disrupts its normal flow. Java provides a robust and object-oriented way to handle exception scenarios known as Java Exception Handling. The Exception Handling in Java is one of the powerful mechanism to handle the runtime errors so that the normal flow of the application can be maintained.
+
+
+
+![image](https://user-images.githubusercontent.com/109821019/229719643-bf580e13-f747-4c51-96ef-3896b98a85ab.png)
+
