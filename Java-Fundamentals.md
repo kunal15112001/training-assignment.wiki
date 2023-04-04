@@ -222,7 +222,7 @@ Example:
 
 ## Operators:
 
-### Instanceof:
+**Instanceof:**
 
 instanceof is a binary operator we use to test if an object is of a given type. The result of the operation is either true or false. It's also known as a type comparison operator because it compares the instance with the type.
 
@@ -241,10 +241,11 @@ Code:
  }  
 }  `
 
-### Conditional:
+**Conditional:**
 In Java, conditional operators check the condition and decides the desired result on the basis of both conditions.
 
-### Types of Conditional Operator
+**Types of Conditional Operator**
+
 There are three types of the conditional Operators:
 Conditional AND,
 Conditional OR, Ternary Operator
