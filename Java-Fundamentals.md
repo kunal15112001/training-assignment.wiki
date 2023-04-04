@@ -229,6 +229,8 @@ instanceof is a binary operator we use to test if an object is of a given type. 
 Syntax- objectName instanceOf className;
 Here, if objectName is an instance of className, the operator returns true. Otherwise, it returns false.
 
+Code:
+
 `class Simple{  
 
  public static void main(String args[]){  
@@ -298,7 +300,9 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 </tr>
 </tbody></table>
 
-`      public class AndExample {
+Code:
+
+        `public class AndExample{
 
          public static void main(String args[]) {
 
@@ -307,16 +311,18 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
               string gender = "Female";
 
                if((13<=age<=18) && (gender==female)){
-                  System.out.println("Teenage girl" );
-                }else{
-                  System.out.println("Boy" );
-               }
-             
-              
-             }
-        }
-`
 
+                  System.out.println("Teenage girl" );
+
+                }else{
+
+                  System.out.println("Boy" );
+
+               }
+
+             }
+
+        }` 
 
 ### Conditional OR:
 The operator is applied between two Boolean expressions. It is denoted by the two OR operator (||). It returns true if any of the expression is true, else returns false.
@@ -348,6 +354,30 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 </tr>
 </tbody></table>
 
+Code:
+
+     `public  class OrExample {
+
+      public  static  void main(String args[]) {
+
+          int marks = 75;
+
+          bool builtprojects = false;
+
+          if(marks>70 || builtprojects){
+
+             System.out.println("Eligible for Camp");
+
+          }else{
+
+              System.out.println("Not Eligible");
+
+          }
+         
+      }
+
+     }
+`
 
 ### Conditional Ternary:
 ternary operator (? :) consists of three operands. It is used to evaluate Boolean expressions. The operator decides which value will be assigned to the variable. It is the only conditional operator that accepts three operands. 
@@ -357,7 +387,125 @@ variable = (condition) ? expression1 : expression2
 
 ![image](https://user-images.githubusercontent.com/109821019/229687750-3c7fdae6-2d46-40d0-9fbe-2fd69940f317.png)
 
+Code:
 
-### Logical:
+     `public class OperatorExample {
 
+      public  static void main(String args[]) {
+
+          int ans, a=5;
+
+          ans = a > 0 ? a : 0;
+
+          System.out.println(ans);
+
+      }
+
+     }
+`
+
+### Logical: 
+Logical operators are used to check whether an expression is true or false. They are used in decision making.
+<tbody>
+			<tr>
+				<th>Operator</th>
+				<th>Example</th>
+				<th>Meaning</th>
+			</tr>
+			<tr>
+				<td><code>&amp;&amp;</code> (Logical AND)</td>
+				<td>expression1 <strong>&amp;&amp;</strong> expression2</td>
+				<td><code>true</code> only if both <var>expression1</var> and <var>expression2</var> are <code>true</code></td>
+			</tr>
+			<tr>
+				<td><code>||</code> (Logical OR)</td>
+				<td>expression1 <strong>||</strong> expression2</td>
+				<td><code>true</code> if either <var>expression1</var> or <var>expression2</var> is <code>true</code></td>
+			</tr>
+			<tr>
+				<td><code>!</code> (Logical NOT)</td>
+				<td><strong>!</strong>expression</td>
+				<td><code>true</code> if <var>expression</var> is <code>false</code> and vice versa</td>
+			</tr>
+		</tbody>
+
+Example:
+
+    `class Main {
+    public static void main(String[] args) {
+
+    // && operator
+    System.out.println((5 > 3) && (8 > 5));  // true
+    System.out.println((5 > 3) && (8 < 5));  // false
+
+    // || operator
+    System.out.println((5 < 3) || (8 > 5));  // true
+    System.out.println((5 > 3) || (8 < 5));  // true
+    System.out.println((5 < 3) || (8 < 5));  // false
+
+    // ! operator
+    System.out.println(!(5 == 3));  // true
+    System.out.println(!(5 > 3));  // false
+  }
+}`
 ### Arithmetic:
+Arithmetic operators are used to perform arithmetic operations on variables and data.
+
+<table class="alt">
+<tbody><tr>
+<th>Operator</th>
+<th>Operation</th>
+</tr>
+<tr>
+<td>+</td>
+<td>Addition</td>
+</tr>
+<tr>
+<td>-</td>
+<td>Subtraction</td>
+</tr>
+<tr>
+<td>*</td>
+<td>Multiplication</td>
+</tr>
+<tr>
+<td>/</td>
+<td>Division</td>
+</tr>
+<tr>
+<td>%</td>
+<td>Modulo</td>
+</tr>
+</tr>
+</tbody></table>
+
+Code:
+
+    `class Main {
+    public static void main(String[] args) {
+  
+    // declare variables
+    int a = 12, b = 5;
+
+    // addition operator
+    System.out.println("a + b = " + (a + b));
+
+    // subtraction operator
+    System.out.println("a - b = " + (a - b));
+
+    // multiplication operator
+    System.out.println("a * b = " + (a * b));
+
+    // division operator
+    System.out.println("a / b = " + (a / b));
+
+    // modulo operator
+    System.out.println("a % b = " + (a % b));
+  }
+}`
+
+
+## Control Flow Statements
+
+
+
