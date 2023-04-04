@@ -511,19 +511,225 @@ Java compiler executes the code from top to bottom. The statements in the code a
 
 Java provides three types of control flow statements.
 
-1. Decision Making statements :
+**Decision Making statements :**  
 Decision-making statements decide which statement to execute and when. Decision-making statements evaluate the Boolean expression and control the program flow depending upon the result of the condition provided. There are two types of decision-making statements in Java, i.e., If statement and switch statement.
-* if statements:
+
+**1. if statements:**
 "if" statement is used to evaluate a condition. The control of the program is diverted depending upon the specific condition. The condition of the If statement gives a Boolean value, either true or false.
+There are Four types of if Statements
+
+a. Simple if statement
+b. if-else statement
+c. if-else-if ladder
+d. Nested if-statement
+
+a. Simple if statement:
+It is the most basic statement among all control flow statements in Java. It evaluates a Boolean expression and enables the program to enter a block of code if the expression evaluates to true.
+
+Syntax of if statement:-
+
+`if(condition) {    
+
+statement 1; //executes when condition is true   
+
+}`
+
+b. if-else statement:
+The if statement executes a certain section of code if the test expression is evaluated to true. However, if the test expression is evaluated to false, it does nothing. In this case, we can use an optional else block. Statements inside the body of else block are executed if the test expression is evaluated to false. This is known as the if-else statement in Java.
+
+Syntax:
+
+`if(condition) {    `
+
+`statement 1; //executes when condition is true   `
+
+`}  `
+`else{  `
+
+`statement 2; //executes when condition is false   `
+
+`}`
+
+c. if-else-if ladder:
+The if-else-if statement contains the if-statement followed by multiple else-if statements. In other words, we can say that it is the chain of if-else statements that create a decision tree where the program may enter in the block of code where the condition is true. We can also define an else statement at the end of the chain.
+
+Syntax of if-else-if statement is given below.
+
+`if(condition 1) {    `
+
+`statement 1; //executes when condition 1 is true   `
+
+`}  `
+`else if(condition 2) {  `
+
+`statement 2; //executes when condition 2 is true   `
+
+`}  `
+
+`else {  `
+
+`statement 2; //executes when all the conditions are false   `
+
+`}  `
+
+d. Nested if-statement:-
+In nested if-statements, the if statement can contain a if or if-else statement inside another if or else-if statement.
+
+Syntax of Nested if-statement is.
+
+`if(condition 1) {    `
+
+`statement 1; //executes when condition 1 is true   `
+
+`if(condition 2) {  `
+
+`statement 2; //executes when condition 2 is true   `
+
+`}  `
+
+`else{  `
+
+`statement 2; //executes when condition 2 is false   `
+
+`}  `
+
+`}  `
 
 
+**2. switch statement**
+In Java, Switch statements are similar to if-else-if statements. The switch statement contains multiple blocks of code called cases and a single case is executed based on the variable which is being switched. The switch statement is easier to use instead of if-else-if statements. It also enhances the readability of the program.
 
-* switch statement
-2. Loop statements
-* do while loop
-* while loop
-* for loop
-* for-each loop
+Syntax:
+
+`switch (expression){  
+
+    case value1:  
+
+     statement1;  
+
+     break;  
+    .  
+    .  
+    .  
+
+    case valueN:  
+
+     statementN;  
+
+     break;  
+
+    default:  
+     default statement;  
+} `
+
+**Loop statements**
+The Java for loop is used to iterate a part of the program several times. If the number of iteration is fixed, it is recommended to use for loop.
+
+Types of loops in Java are:-
+
+* **while loop:**
+A while loop in java programming repeatedly executes a target statement as long as a given condition is true. 
+
+Syntax:
+
+while (boolean condition)
+
+{
+
+statements..
+
+}
 
 
+* **do while loop:** The do-while loop checks the condition at the end of the loop after executing the loop statements. When the number of iteration is not known and we have to execute the loop at least once, we can use do-while loop.
 
+It is also known as the exit-controlled loop since the condition is not checked in advance.
+
+Syntax:
+
+ `do{`
+
+  `statements..`
+
+  `}`
+
+  `while (condition);`
+
+* **for loop:** Java for loop is used to run a block of code for a certain number of times. 
+Syntax:
+
+for (initialization condition; testing condition;increment/decrement)
+
+{
+
+`statement(s)`
+
+}
+
+
+* **Enhanced for loop:** the for-each loop is used to iterate through elements of arrays and collections. It is also known as the enhanced for loop.
+
+Syntax:
+
+`for(dataType item : array) {`
+
+    `...`
+
+`}`
+
+### Break/Continue:-
+
+**Break:** The break statement in java is used to terminate from the loop immediately. When a break statement is encountered inside a loop, the loop iteration stops there, and control returns from the loop immediately to the first statement after the loop.
+
+Example:
+
+`     class Main{`
+
+	`public static void main(String[] args)`
+
+	`{`
+	    `for (int i = 0; i < 10; i++) {`
+
+			`// Terminate the loop when i is 5``
+
+			`if (i == 5)`
+
+				`break;`
+
+			`System.out.print(i+" ");`
+
+		`}`
+
+		`System.out.print("Out of Loop");`
+
+	`}`
+
+`}`
+
+
+Output: 1 2 3 4 Out of loop
+
+
+**Continue:** The continue statement in Java is used to skip the current iteration of a loop. We can use continue statement inside any types of loops such as for, while, and do-while loop. Basically continue statements are used in the situations when we want to continue the loop but do not want the remaining statement after the continue statement.
+
+Example:
+
+     `class Demo {
+	public static void main(String args[])
+
+	{
+
+		for (int i = 0; i < 10; i++) {
+
+			if (i == 2)
+
+				continue;
+
+			System.out.print(i + " ");
+
+		}
+	}
+
+   }`
+
+Output: 0 1 3 4 5 6 7 8 9 
