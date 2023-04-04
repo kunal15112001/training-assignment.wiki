@@ -265,19 +265,55 @@ Ternary Operator
 
 ### Conditional AND:
 The operator is applied between two Boolean expressions. It is denoted by the two AND operators (&&). It returns true if and only if both expressions are true, else returns false.
+<table class="alt">
+<tbody><tr>
+<th>Operator</th>
+<th>Symbol</th>
+</tr>
+<tr>
+<td>Conditional or Logical AND</td>
+<td>&amp;&amp;</td>
+</tr>
+<tr>
+<td>Conditional or Logical OR</td>
+<td>||</td>
+</tr>
+<tr>
+<td>Ternary Operator</td>
+<td>?:</td>
+</tr>
+</tbody></table>
 
-True, False = False
-False, True = False
-True, True = True
-False, False = False
 
 ### Conditional OR:
 The operator is applied between two Boolean expressions. It is denoted by the two OR operator (||). It returns true if any of the expression is true, else returns false.
-
-True, False = True
-False, True = True
-True, True = True
-False, False = False
+<table class="alt">
+<tbody><tr>
+<th>Expression1</th>
+<th>Expression2</th>
+<th>Expression1 || Expression2</th>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+</tbody></table>
 
 
 ### Conditional Ternary:
