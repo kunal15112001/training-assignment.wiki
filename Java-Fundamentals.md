@@ -742,7 +742,96 @@ An exception is an event, which occurs during the execution of a program, that d
 
 **Exception Handling**: An exception is an error event that can happen during the execution of a program and disrupts its normal flow. Java provides a robust and object-oriented way to handle exception scenarios known as Java Exception Handling. The Exception Handling in Java is one of the powerful mechanism to handle the runtime errors so that the normal flow of the application can be maintained.
 
+**Using Try-Catch and Try-with-Resource**
+
+The try-catch block in Java is used to catch exceptions that may be thrown by a piece of code. The code that might throw an exception is enclosed in the try block, and the code that handles the exception is enclosed in the catch block.
+
+Example:
+
+`try {`
+
+    `// Code that might throw an exception`
+
+`} catch (ExceptionType e) {`
+
+    `// Code that handles the exception`
+
+`}`
 
 
-![image](https://user-images.githubusercontent.com/109821019/229719643-bf580e13-f747-4c51-96ef-3896b98a85ab.png)
+<html>
+<body>
+<!--StartFragment-->
 
+Keyword | Description
+-- | --
+try | The "try" keyword is used to specify a block where we should place an exception code. It means we can't use try block alone. The try block must be followed by either catch or finally.
+catch | The "catch" block is used to handle the exception. It must be preceded by try block which means we can't use catch block alone. It can be followed by finally block later.
+
+<!--EndFragment-->
+</body>
+</html>
+
+**Try With resources:** try-with-resources block is used to automatically close resources that are opened in the try block. The try-with-resources statement ensures that each resource is closed at the end of the statement execution.
+
+Example:
+
+`try (BufferedReader reader = new BufferedReader(new FileReader("file.txt"))) {`
+
+    `// Code that reads from the file`
+
+`} catch (IOException e) {`
+
+    `// Code that handles the exception`
+
+`}`
+
+
+**Finally**
+The finally block in Java is used to execute code that should always be executed, regardless of whether an exception is thrown or not. The finally block is typically used to release resources that were acquired in the try block.
+
+Example:
+
+`try {`
+
+    `// Code that might throw an exception`
+
+`} catch (ExceptionType e) {`
+
+    `// Code that handles the exception`
+
+`} finally {`
+
+    `// Code that is always executed`
+`}`
+
+**Exception Hierarchy**
+
+The Java exception hierarchy is a tree-like structure that represents the relationships between different types of exceptions. At the top of the hierarchy is the Throwable class, which has two subclasses: Error and Exception. Error objects represent serious errors that cannot be handled by the program, while Exception objects represent less serious errors that can be handled by the program.
+
+
+![image](https://user-images.githubusercontent.com/109821019/229741260-bf78e413-cfe0-46e6-8892-b9640848f3cc.png)
+
+**Custom Exception**
+
+We can create our own exceptions that are derived classes of the Exception class. Creating our own Exception is known as custom exception or user-defined exception. Basically, Java custom exceptions are used to customize the exception according to user need. Using the custom exception, we can have your own exception and message. 
+
+`public class MyException extends Exception {`
+
+    `public MyException(String message) {`
+
+        `super(message);`
+
+   `}`
+
+`}`
+
+`try {`
+
+    `// Code that might throw a MyException`
+
+`} catch (MyException e) {`
+
+    `// Code that handles the exception`
+
+`}`
