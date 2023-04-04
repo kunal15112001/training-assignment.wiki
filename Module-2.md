@@ -220,3 +220,70 @@ Example:
 
 ![image](https://user-images.githubusercontent.com/109821019/223328456-9a6b3108-70dd-4a25-93d7-bb4bf0af46f0.png)
 
+## Operators:
+
+### Instanceof:
+
+instanceof is a binary operator we use to test if an object is of a given type. The result of the operation is either true or false. It's also known as a type comparison operator because it compares the instance with the type.
+
+Syntax- objectName instanceOf className;
+Here, if objectName is an instance of className, the operator returns true. Otherwise, it returns false.
+
+`class Simple{  
+ public static void main(String args[]){  
+ Simple s=new Simple();  
+ System.out.println(s instanceof Simple1);//true  
+ }  
+}  `
+
+### Conditional:
+In Java, conditional operators check the condition and decides the desired result on the basis of both conditions.
+
+### Types of Conditional Operator
+There are three types of the conditional Operators:
+
+Conditional AND
+Conditional OR
+Ternary Operator
+<tbody><tr>
+<th>Operator</th>
+<th>Symbol</th>
+</tr>
+<tr>
+<td>Conditional or Logical AND</td>
+<td>&amp;&amp;</td>
+</tr>
+<tr>
+<td>Conditional or Logical OR</td>
+<td>||</td>
+</tr>
+<tr>
+<td>Ternary Operator</td>
+<td>?:</td>
+</tr>
+</tbody>
+
+### Conditional AND:
+The operator is applied between two Boolean expressions. It is denoted by the two AND operators (&&). It returns true if and only if both expressions are true, else returns false.
+
+True, False = False
+False, True = False
+True, True = True
+False, False = False
+
+### Conditional OR:
+The operator is applied between two Boolean expressions. It is denoted by the two OR operator (||). It returns true if any of the expression is true, else returns false.
+
+True, False = True
+False, True = True
+True, True = True
+False, False = False
+
+
+### Conditional Ternary:
+ternary operator (? :) consists of three operands. It is used to evaluate Boolean expressions. The operator decides which value will be assigned to the variable. It is the only conditional operator that accepts three operands. 
+
+Syntax:
+variable = (condition) ? expression1 : expression2  
+### Logical:
+### Arithmetic:
