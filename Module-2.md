@@ -26,7 +26,7 @@ Java is more dynamic compared to C and C++. It can adapt to its evolving environ
 7. Secure
 Java is a secure language that ensures that programs cannot gain access to memory locations without authorization. It has access modifiers to check memory access. It does not allow programmers to explicitly create pointers.
 
-### Simple Java Program:
+### Simple Java Program
 
 ![image](https://user-images.githubusercontent.com/109821019/223326096-d9669b67-6ba7-446e-8950-14ff3ca041a4.png)
 
@@ -229,11 +229,13 @@ Example:
 instanceof is a binary operator we use to test if an object is of a given type. The result of the operation is either true or false. It's also known as a type comparison operator because it compares the instance with the type.
 
 Syntax- objectName instanceOf className;
+
 Here, if objectName is an instance of className, the operator returns true. Otherwise, it returns false.
 
 Code:
 
-`class Simple{  
+```
+class Simple{  
 
  public static void main(String args[]){  
 
@@ -241,7 +243,8 @@ Code:
 
  System.out.println(s instanceof Simple1);//true  
  }  
-}  `
+}  
+```
 
 **Conditional:**
 In Java, conditional operators check the condition and decides the desired result on the basis of both conditions.
@@ -272,7 +275,8 @@ Conditional OR, Ternary Operator
 </tbody></table>
 
 
-### Conditional AND:
+### Conditional AND
+
 The operator is applied between two Boolean expressions. It is denoted by the two AND operators (&&). It returns true if and only if both expressions are true, else returns false.
 
 <table class="alt">
@@ -305,7 +309,8 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 
 Code:
 
-        `public class AndExample{
+ ```
+      public class AndExample{
 
          public static void main(String args[]) {
 
@@ -325,9 +330,10 @@ Code:
 
              }
 
-        }` 
+        }
+```
 
-### Conditional OR:
+### Conditional OR
 The operator is applied between two Boolean expressions. It is denoted by the two OR operator (||). It returns true if any of the expression is true, else returns false.
 <table class="alt">
 <tbody><tr>
@@ -359,7 +365,8 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 
 Code:
 
-     `public  class OrExample {
+```
+  public  class OrExample {
 
       public  static  void main(String args[]) {
 
@@ -380,9 +387,9 @@ Code:
       }
 
      }
-`
+```
 
-### Conditional Ternary:
+### Conditional Ternary
 ternary operator (? :) consists of three operands. It is used to evaluate Boolean expressions. The operator decides which value will be assigned to the variable. It is the only conditional operator that accepts three operands. 
 
 Syntax:
@@ -392,7 +399,8 @@ variable = (condition) ? expression1 : expression2
 
 Code:
 
-     `public class OperatorExample {
+```  
+public class OperatorExample {
 
       public  static void main(String args[]) {
 
@@ -405,9 +413,9 @@ Code:
       }
 
      }
-`
+```
 
-### Logical: 
+### Logical Operators
 Logical operators are used to check whether an expression is true or false. They are used in decision making.
 <tbody>
 			<tr>
@@ -434,7 +442,8 @@ Logical operators are used to check whether an expression is true or false. They
 
 Example:
 
-    `class Main {
+```
+    class Main {
     public static void main(String[] args) {
 
     // && operator
@@ -450,7 +459,9 @@ Example:
     System.out.println(!(5 == 3));  // true
     System.out.println(!(5 > 3));  // false
   }
-}`
+}
+```
+
 ### Arithmetic:
 Arithmetic operators are used to perform arithmetic operations on variables and data.
 
@@ -484,7 +495,8 @@ Arithmetic operators are used to perform arithmetic operations on variables and 
 
 Code:
 
-    `class Main {
+```
+  class Main {
     public static void main(String[] args) {
   
     // declare variables
@@ -505,10 +517,10 @@ Code:
     // modulo operator
     System.out.println("a % b = " + (a % b));
   }
-}`
+}
+```
 
-
-## Control Flow Statements:
+## Control Flow Statements
 
 Java compiler executes the code from top to bottom. The statements in the code are executed according to the order in which they appear. Java provides statements that can be used to control the flow of Java code. Such statements are called control flow statements.
 
@@ -529,82 +541,73 @@ d. Nested if-statement
 a. Simple if statement:
 It is the most basic statement among all control flow statements in Java. It evaluates a Boolean expression and enables the program to enter a block of code if the expression evaluates to true.
 
-Syntax of if statement:-
+Syntax for if statement:-
 
-`if(condition) {    
+```
+if(condition) {    
 
 statement 1; //executes when condition is true   
 
-}`
+}
+```
+
 
 b. if-else statement:
 The if statement executes a certain section of code if the test expression is evaluated to true. However, if the test expression is evaluated to false, it does nothing. In this case, we can use an optional else block. Statements inside the body of else block are executed if the test expression is evaluated to false. This is known as the if-else statement in Java.
 
 Syntax:
 
-`if(condition) {    `
-
-`statement 1; //executes when condition is true   `
-
-`}  `
-`else{  `
-
-`statement 2; //executes when condition is false   `
-
-`}`
+```
+if(condition) {    
+statement 1; //executes when condition is true   `
+}
+else{
+statement 2; //executes when condition is false   `
+}
+```
 
 c. if-else-if ladder:
 The if-else-if statement contains the if-statement followed by multiple else-if statements. In other words, we can say that it is the chain of if-else statements that create a decision tree where the program may enter in the block of code where the condition is true. We can also define an else statement at the end of the chain.
 
 Syntax of if-else-if statement is given below.
 
-`if(condition 1) {    `
+```
+if(condition 1) {   
+statement 1; //executes when condition 1 is true   `
+}  
+else if(condition 2) { 
+statement 2; //executes when condition 2 is true   `
+}  
+else {  
+statement 2; //executes when all the conditions are false   
+} 
+```
 
-`statement 1; //executes when condition 1 is true   `
-
-`}  `
-`else if(condition 2) {  `
-
-`statement 2; //executes when condition 2 is true   `
-
-`}  `
-
-`else {  `
-
-`statement 2; //executes when all the conditions are false   `
-
-`}  `
 
 d. Nested if-statement:-
 In nested if-statements, the if statement can contain a if or if-else statement inside another if or else-if statement.
 
 Syntax of Nested if-statement is.
 
-`if(condition 1) {    `
-
-`statement 1; //executes when condition 1 is true   `
-
-`if(condition 2) {  `
-
-`statement 2; //executes when condition 2 is true   `
-
-`}  `
-
-`else{  `
-
-`statement 2; //executes when condition 2 is false   `
-
-`}  `
-
-`}  `
-
+```
+if(condition 1) {    
+statement 1; //executes when condition 1 is true 
+if(condition 2) {  
+statement 2; //executes when condition 2 is true   
+}  
+else{  
+statement 2; //executes when condition 2 is false   
+}  
+}  
+```
 
 **2. switch statement**
 In Java, Switch statements are similar to if-else-if statements. The switch statement contains multiple blocks of code called cases and a single case is executed based on the variable which is being switched. The switch statement is easier to use instead of if-else-if statements. It also enhances the readability of the program.
 
 Syntax:
 
-`switch (expression){  
+```
+switch (expression){  
 
     case value1:  
 
@@ -623,7 +626,8 @@ Syntax:
 
     default:  
      default statement;  
-} `
+} 
+```
 
 **Loop statements**
 The Java for loop is used to iterate a part of the program several times. If the number of iteration is fixed, it is recommended to use for loop.
@@ -635,14 +639,12 @@ A while loop in java programming repeatedly executes a target statement as long 
 
 Syntax:
 
+```
 while (boolean condition)
-
 {
-
 statements..
-
 }
-
+```
 
 * **do while loop:** The do-while loop checks the condition at the end of the loop after executing the loop statements. When the number of iteration is not known and we have to execute the loop at least once, we can use do-while loop.
 
@@ -650,65 +652,53 @@ It is also known as the exit-controlled loop since the condition is not checked 
 
 Syntax:
 
- `do{`
-
-  `statements..`
-
-  `}`
-
-  `while (condition);`
+ ```
+do{
+statements..
+  }
+while (condition);
+```
 
 * **for loop:** Java for loop is used to run a block of code for a certain number of times. 
 Syntax:
 
+```
 for (initialization condition; testing condition;increment/decrement)
-
 {
-
-`statement(s)`
-
+statement(s)
 }
-
+```
 
 * **Enhanced for loop:** the for-each loop is used to iterate through elements of arrays and collections. It is also known as the enhanced for loop.
 
 Syntax:
 
-`for(dataType item : array) {`
-
-    `...`
-
-`}`
+```
+for(dataType item : array) {
+    ...
+}
+```
 
 **Break/Continue:-**
 
 **Break:** The break statement in java is used to terminate from the loop immediately. When a break statement is encountered inside a loop, the loop iteration stops there, and control returns from the loop immediately to the first statement after the loop.
 
 Example:
-
-`     class Main{`
-
-	`public static void main(String[] args)`
-
-	`{`
-	    `for (int i = 0; i < 10; i++) {`
-
-			`// Terminate the loop when i is 5``
-
-			`if (i == 5)`
-
-				`break;`
-
-			`System.out.print(i+" ");`
-
-		`}`
-
-		`System.out.print("Out of Loop");`
-
-	`}`
-
-`}`
-
+ 
+```
+class Main{
+  public static void main(String[] args)
+	{
+	    for (int i = 0; i < 10; i++) {
+		// Terminate the loop when i is 5
+		if (i == 5)
+                break;
+           System.out.print(i+" ");
+       }
+       System.out.print("Out of Loop");
+      }
+}
+```
 
 Output: 1 2 3 4 Out of loop
 
@@ -717,23 +707,18 @@ Output: 1 2 3 4 Out of loop
 
 Example:
 
-     `class Demo {
+```
+class Demo {
 	public static void main(String args[])
-
 	{
-
 		for (int i = 0; i < 10; i++) {
-
 			if (i == 2)
-
-				continue;
-
+                        continue;
 			System.out.print(i + " ");
-
 		}
 	}
-
-   }`
+   }
+```
 
 Output: 0 1 3 4 5 6 7 8 9 
 
@@ -750,16 +735,13 @@ The try-catch block in Java is used to catch exceptions that may be thrown by a 
 
 Example:
 
-`try {`
-
-    `// Code that might throw an exception`
-
-`} catch (ExceptionType e) {`
-
-    `// Code that handles the exception`
-
-`}`
-
+```
+try {
+    // Code that might throw an exception`
+} catch (ExceptionType e) {
+   // Code that handles the exception`
+}
+```
 
 <html>
 <body>
@@ -778,39 +760,32 @@ catch | The "catch" block is used to handle the exception. It must be preceded b
 
 Example:
 
-`try (BufferedReader reader = new BufferedReader(new FileReader("file.txt"))) {`
-
-    `// Code that reads from the file`
-
-`} catch (IOException e) {`
-
-    `// Code that handles the exception`
-
-`}`
-
+```
+try (BufferedReader reader = new BufferedReader(new FileReader("file.txt"))) {
+// Code that reads from the file
+} catch (IOException e) {
+// Code that handles the exception
+}
+```
 
 **Finally**
 The finally block in Java is used to execute code that should always be executed, regardless of whether an exception is thrown or not. The finally block is typically used to release resources that were acquired in the try block.
 
 Example:
 
-`try {`
-
-    `// Code that might throw an exception`
-
-`} catch (ExceptionType e) {`
-
-    `// Code that handles the exception`
-
-`} finally {`
-
-    `// Code that is always executed`
-`}`
+```
+try {
+    // Code that might throw an exception`
+    } catch (ExceptionType e) {
+    // Code that handles the exception`
+} finally {
+    // Code that is always executed`
+}
+```
 
 **Exception Hierarchy**
 
 The Java exception hierarchy is a tree-like structure that represents the relationships between different types of exceptions. At the top of the hierarchy is the Throwable class, which has two subclasses: Error and Exception. Error objects represent serious errors that cannot be handled by the program, while Exception objects represent less serious errors that can be handled by the program.
-
 
 ![image](https://user-images.githubusercontent.com/109821019/229741260-bf78e413-cfe0-46e6-8892-b9640848f3cc.png)
 
@@ -818,22 +793,16 @@ The Java exception hierarchy is a tree-like structure that represents the relati
 
 We can create our own exceptions that are derived classes of the Exception class. Creating our own Exception is known as custom exception or user-defined exception. Basically, Java custom exceptions are used to customize the exception according to user need. Using the custom exception, we can have your own exception and message. 
 
-`public class MyException extends Exception {`
-
-    `public MyException(String message) {`
-
-        `super(message);`
-
-   `}`
-
-`}`
-
-`try {`
-
-    `// Code that might throw a MyException`
-
-`} catch (MyException e) {`
-
-    `// Code that handles the exception`
-
-`}`
+```
+public class MyException extends Exception {
+    public MyException(String message) {
+        super(message);
+   }
+}
+try 
+{
+// Code that might throw a MyException
+} catch (MyException e) {
+// Code that handles the exception`
+}
+```
