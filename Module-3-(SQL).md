@@ -279,3 +279,50 @@ FROM table2;
 ```
 In the above syntax, column1 and column2 are the columns that you want to select, and table1 and table2 are the names of the tables that you want to combine.
 
+## UNION ALL
+The UNION ALL command combines the result set of two or more SELECT statements (allows duplicate values).
+```
+SELECT column1, column2
+FROM table1
+UNION ALL
+SELECT column1, column2
+FROM table2;
+```
+
+## EXIST OPERAOTOR
+
+The EXISTS operator is used to test for the existence of any record in a subquery.
+The EXISTS operator returns TRUE if the subquery returns one or more records.
+
+```
+SELECT column_name(s)
+FROM table_name
+WHERE EXISTS
+(SELECT column_name FROM table_name WHERE condition);
+```
+
+## ANY and ALL
+The ANY and ALL operators allow you to perform a comparison between a single column value and a range of other values.
+
+ANY operator:
+SQL ANY compares a value of the first table with all values of the second table and returns the row if there is a match with any value.
+ANY means that the condition will be true if the operation is true for any of the values in the range.
+
+Syntax:
+```
+SELECT column_name(s)
+FROM table_name
+WHERE column_name operator ANY
+  (SELECT column_name
+  FROM table_name
+  WHERE condition);
+```
+
+ALL Operator:
+SQL ALL compares a value of the first table with all values of the second table and returns the row if there is a match with all values.
+Syntax:
+```
+SELECT ALL column_name(s)
+FROM table_name
+WHERE condition;
+```
