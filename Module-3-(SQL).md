@@ -1,6 +1,30 @@
 # SQL
 Structured query language (SQL) is a programming language for storing and processing information in a relational database. A relational database stores information in tabular form, with rows and columns representing different data attributes and the various relationships between the data values.
 
+## SQL Data Types
+
+SQL data types are used to define the type of data that can be stored in a database table column. Here are some commonly used MySQL data types:
+
+* INT - This data type is used to store integer values. The size of the integer can be defined by specifying the number of digits.
+
+* VARCHAR - This data type is used to store strings of variable length. The maximum length of the string can be specified.
+
+* CHAR - This data type is used to store strings of fixed length. The length of the string can be specified.
+
+* DATE - This data type is used to store date values in the format YYYY-MM-DD.
+
+* TIME - This data type is used to store time values in the format HH:MM:SS.
+
+* DATETIME - This data type is used to store date and time values in the format YYYY-MM-DD HH:MM:SS.
+
+* FLOAT - This data type is used to store floating-point values.
+
+* DOUBLE - This data type is used to store double-precision floating-point values.
+
+* BOOLEAN - This data type is used to store boolean values (true/false).
+
+* TEXT - This data type is used to store large amounts of text data. The maximum size of the text can be specified.
+
 ## Select Statement
 Most of the actions you need to perform on a database are done with SQL commands.
 Here is an example of basic syntax for querying data from a table:
@@ -181,7 +205,6 @@ FROM table_name;
 ```
 
 In the above syntax, column_name is the name of the column on which you want to perform the calculation,table_name is the name of the table that contains the column.
-
 
 ## LIKE and Wildcard
 
@@ -439,5 +462,153 @@ SELECT column_name(s)
 FROM table1
 FULL OUTER JOIN table2
 ON table1.column_name = table2.column_name
+WHERE condition;
+```
+
+### CREATE Database 
+The CREATE DATABASE statement is used to create a new SQL database.
+
+```CREATE DATABASE database_name; ```
+
+### USE Database
+The USE statement is used to select a specific database to work with. Once you select a database using the USE statement, all subsequent SQL statements will be executed in that database until you change the database again.
+
+```
+USE database_name;
+```
+
+### DROP Database
+The DROP DATABASE statement is used to drop an existing SQL database.
+
+```DROP DATABASE database_name;```
+
+### RENAME Database
+The Rename Database statement in SQL is used to change the name of the existing database.
+
+```RENAME DATABASE old_database_name TO new_database_name;```
+
+### DROP Table
+The DROP TABLE statement is used to drop an existing SQL table.
+
+```
+DROP TABLE Table_Name;
+```
+
+### TRUNCATE Table
+The TRUNCATE TABLE command deletes the data inside a table, but not the table itself.
+
+```
+TRUNCATE TABLE table_name;
+```
+
+### ALTER Table
+The ALTER TABLE statement is used to add, delete, or modify columns in an existing table.
+The ALTER TABLE statement is also used to add and drop various constraints on an existing table.
+
+```
+ALTER TABLE table_name
+Action(like Delete, update, add etc);
+```
+
+## Constraints
+Constraints in SQL means we are applying certain conditions and rules for the data in a table.
+Constraints are used to limit the type of data that can go into a table. This ensures the accuracy and reliability of the data in the table.
+
+Constraints are commonly used in SQL:
+
+**NOT NULL -** The NOT NULL constraint enforces a column to NOT accept NULL values.
+
+```
+CREATE TABLE table_name (
+    ColumnName1 datatype NOT NULL,
+    ColumnName2 datatype NOT NULL,
+    ...,
+    ColumnName3 datatype NOT NULL,
+);
+```
+
+**UNIQUE -** Ensures that all values in a column are different
+
+```
+CREATE TABLE Table_name (
+  ColumnName1 datatype UNIQUE, 
+  ColumnName2 datatype,
+  ….,
+  ColumnNameN datatype); 
+```
+
+**PRIMARY KEY -** The PRIMARY KEY constraint uniquely identifies each record in a table. It must contain UNIQUE values, and cannot contain NULL values.
+
+```
+CREATE TABLE table_name (
+    column1 datatype PRIMARY KEY,
+    column2 datatype,
+    column3 datatype,
+    ...
+);
+```
+
+**FOREIGN KEY -** A FOREIGN KEY is a field or collection of fields in one table, that refers to the PRIMARY KEY in another table.
+The table with the foreign key is called the child table, and the table with the primary key is called the referenced or parent table.
+
+To create a foreign key in SQL, you can use the FOREIGN KEY constraint. The syntax for creating a foreign key is as follows:
+
+```
+CREATE TABLE table1 (
+    column1 datatype PRIMARY KEY,
+    ...
+);
+```
+
+```
+CREATE TABLE table2 (
+    column1 datatype PRIMARY KEY,
+    FOREIGN KEY (column_name) REFERENCES table1 (column_name),
+    ...
+);
+```
+
+In the above syntax, table1 is the table that contains the primary key, and table2 is the table that contains the foreign key. column_name is the name of the column in table1 that the foreign key references.
+
+**DEFAULT Constraint**
+The DEFAULT constraint is used to set a default value for a column. The default value will be added to all new records, if no other value is specified.
+
+```
+ALTER TABLE Persons
+ALTER City SET DEFAULT 'Indore';
+```
+It will Set the dafault value of City to "Indore".
+
+### Index
+The Index in SQL is a special table used to speed up the searching of the data in the database tables. It also retrieves a vast amount of data from the tables frequently.
+
+```
+CREATE INDEX index_name ON table_name (column_name);
+```
+
+In the above syntax, index_name is the name of the index, table_name is the name of the table that the index is being created on, and column_name is the name of the column that the index is being created on.
+
+### Auto Increment
+Auto increment is a feature in SQL that automatically generates a unique numeric value for a column whenever a new row is inserted into a table.
+
+```
+CREATE TABLE table_name (
+    column1 INT PRIMARY KEY AUTO_INCREMENT,
+    column2 datatype,
+    column3 datatype,
+    ...
+);
+```
+
+In the above syntax, column1 is the column that you want to designate as the auto increment column.
+
+## View
+A View is a virtual table based on the result-set of an SQL statement. A view contains rows and columns, just like a real table. The fields in a view are fields from one or more real tables in the database. 
+You can add SQL statements and functions to a view and present the data as if the data were coming from one single table.
+
+```
+CREATE VIEW view_name AS
+SELECT column1, column2, ...
+FROM table_name
 WHERE condition;
 ```
