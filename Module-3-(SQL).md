@@ -236,3 +236,46 @@ WHERE column_name LIKE 'pattern%';
 ```
 In the above syntax, column_name is the name of the column that you want to search, table_name is the name of the table that contains the column, and pattern is the string pattern that you want to search for.
 
+
+## IN and BETWEEN
+The IN operator is used to specify multiple values in a WHERE clause. It is often used to filter data based on a list of values.
+
+```
+SELECT column_name
+FROM table_name
+WHERE column_name IN (value1, value2, ...);
+```
+
+The BETWEEN operator is used to filter data based on a range of values. It is often used to filter data based on a range of dates or numerical values.
+```
+SELECT column_name
+FROM table_name
+WHERE column_name BETWEEN value1 AND value2;
+```
+_Between Operator includes the value1 while getting but excludes the value2 from range._
+
+In above, column_name is the name of the column that you want to filter, table_name is the name of the table that contains the column, and value1 and value2 are the lower and upper bounds of the range.
+
+## Aliases
+* SQL aliases are used to give a table, or a column in a table, a temporary name.
+* Aliases are often used to make column names more readable.
+* An alias only exists for the duration of that query.
+
+```
+SELECT column_name AS alias_name
+FROM table_name AS alias_name;
+```
+
+## Union
+The UNION operator is used to combine the results of two or more SELECT statements into a single result set.
+It is neccesary that both table have same number of columns
+
+```
+SELECT column1, column2
+FROM table1
+UNION
+SELECT column1, column2
+FROM table2;
+```
+In the above syntax, column1 and column2 are the columns that you want to select, and table1 and table2 are the names of the tables that you want to combine.
+
