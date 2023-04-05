@@ -326,3 +326,118 @@ SELECT ALL column_name(s)
 FROM table_name
 WHERE condition;
 ```
+
+## CASE
+The CASE is a statement that operates if-then-else type of logical queries. This statement returns the value when the specified condition evaluates to True. When no condition evaluates to True, it returns the value of the ELSE part.
+
+**Syntax:**
+
+```
+CASE <expression>  
+  
+WHEN condition_1 THEN statement_1  
+WHEN condition_2 THEN statement_2 …….  
+WHEN condition_N THEN statement_N  
+  
+ELSE result  
+  
+END;  
+```
+
+**Example:**
+
+```
+SELECT Roll_No, Stu_Name, Stu_Subject, Stu_marks,  
+CASE  
+WHEN Marks >= 50 THEN 'Student_Passed'  
+ELSE 'Student_Failed'  
+END AS Student_Result  
+FROM Student_Details;  
+```
+
+## Comment
+Comments are used to explain sections of SQL statements, or to prevent execution of SQL statements.
+
+* Single-line comments: Single line comments start with --.
+* Multi-line comments: Multi-line comments start with /* and end with */.
+
+## Stored Procedure
+A stored procedure is a prepared SQL code that you can save, so the code can be reused over and over again.
+So if you have an SQL query that you write over and over again, save it as a stored procedure, and then just call it to execute it.
+
+You can also pass parameters to a stored procedure, so that the stored procedure can act based on the parameter value(s) that is passed.
+
+**Syntax:**
+```
+CREATE PROCEDURE procedure_name
+AS
+sql_statement
+GO;
+```
+
+**Execute a Stored Procedure**
+```
+EXEC procedure_name;
+```
+
+
+## JOINS
+Joins are used to combine data from two or more tables based on a common column. There are four types of joins:
+
+1. INNER JOIN
+2. LEFT JOIN
+3. RIGHT JOIN
+4. FULL OUTER JOIN
+
+1.INNER JOIN: The SQL INNER JOIN joins two tables based on a common column, and selects records that have matching values in these columns.
+
+![image](https://user-images.githubusercontent.com/109821019/229991177-73513cb7-07fc-4fad-9a22-a7577cb601e1.png)
+
+Syntax:
+
+```
+SELECT column_name(s)
+FROM table1
+INNER JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+2. LEFT JOIN: 
+The SQL LEFT JOIN joins two tables based on a common column, and selects records that have matching values in these columns and remaining rows from the left table.
+
+![image](https://user-images.githubusercontent.com/109821019/229991509-6bd263a1-132d-4716-89c5-987d992887c6.png)
+
+Syntax:
+```
+SELECT column_name(s)
+FROM table1
+LEFT JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+3. RIGHT JOIN:
+The SQL RIGHT JOIN joins two tables based on a common column, and selects records that have matching values in these columns and remaining rows from the right table.
+
+![image](https://user-images.githubusercontent.com/109821019/229990476-59ab67cb-4567-484e-99ec-2766565c46e2.png)
+
+Syntax:
+
+```
+SELECT column_name(s)
+FROM table1
+RIGHT JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+4. FULL OUTER JOIN/FULL OUTER JOIN: The SQL FULL OUTER JOIN joins two tables based on a common column, and selects records that have matching values in these columns and remaining rows from both of the tables.
+
+![image](https://user-images.githubusercontent.com/109821019/229990561-aaf161a8-237e-4960-b85b-05fd168e8a51.png)
+
+Syntax:
+```
+SELECT column_name(s)
+FROM table1
+FULL OUTER JOIN table2
+ON table1.column_name = table2.column_name
+WHERE condition;
+```
