@@ -1,4 +1,6 @@
-# Introduction to java
+# Java Fundamentals
+
+## Introduction to java
 
 Java is a Popular programming language developed in year 1995 by Sun Microsystems. James Gosling is known as the father of Java. Before Java, its name was Oak. Since Oak was already a registered company, so James Gosling and his team changed the name from Oak to Java.  The history of Java starts with the Java Green team (James, Gosling, Mike Sheridan, and Patrick Naughton), initiated this project to develop a language for digital devices such as set-top boxes, televisions, etc.
 
