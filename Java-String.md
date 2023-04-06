@@ -81,7 +81,8 @@ System.out.println(s1.compareTo(s4));//-1 because "l" is 1 times lower than "m"
 }
 ```
 
-**length():**The Java String class length() method finds the length of a string.
+
+**length():** The Java String class length() method finds the length of a string.
 
 Example:
 
@@ -127,7 +128,7 @@ System.out.println(s2.isEmpty());
 }}  
 ```
 
-**split(): ** The java string split() method splits this string against given regular expression and returns a char array.
+**split():** The java string split() method splits this string against given regular expression and returns a char array.
 
 Example
 
@@ -147,7 +148,9 @@ class Main {
 ```
 Output: result = Java, is, a, programming, language,
 
-**substring():**The Java String class substring() method returns a part of the string.
+
+**substring():**
+The Java String class substring() method returns a part of the string.
 
 We pass beginIndex and endIndex number position in the Java substring method where beginIndex is inclusive, and endIndex is exclusive. In other words, the beginIndex starts from 0, whereas the endIndex starts from 1.
 
@@ -162,3 +165,133 @@ System.out.println(s1.substring(2));//returns nal
 }}  
 
 ```
+
+The java.lang.String class implements Serializable, Comparable and CharSequence interfaces.
+
+## StringBuffer
+
+**StringBuffer Class:** Java StringBuffer class is used to create mutable (modifiable) String objects. The StringBuffer class in Java is the same as String class except it is mutable which means it can be changed.
+
+ StringBuffer str = new StringBuffer(); 
+
+Example:To implement the StringBuffer class
+
+```
+class StringBuffer{  
+public static void main(String args[]){  
+StringBuffer buffer = new StringBuffer("Hello");  
+buffer.append("Java");//now original string is changed  
+System.out.println(buffer);//prints Hello Java  
+}  
+}  
+```
+
+Output:
+
+Hello Java
+
+String Buffer have methods like append, Insert, replace , delete,
+
+**StringBuffer insert() Method**: The insert() method inserts the given String with this string at the given position.
+
+
+```
+class StringBufferExample{  
+public static void main(String args[]){  
+StringBuffer buffer = new StringBuffer("Hello ");  
+buffer.insert(1,"Java");//now original string is changed  
+System.out.println(buffer);//prints HJavaello  
+}  
+}  
+```
+
+**StringBuffer replace() Method**
+The replace() method replaces the given String from the specified beginIndex and endIndex.
+
+
+```
+class StringBufferExample3{  
+public static void main(String args[]){  
+StringBuffer buffer = new StringBuffer("Hello");  
+buffer.replace(1,3,"Java");  
+System.out.println(buffer);//prints HJavalo  
+}  
+}  
+```
+
+**StringBuffer delete() Method**
+The delete() method of the StringBuffer class deletes the String from the specified beginIndex to endIndex.
+
+```
+class StringBufferExample4{  
+public static void main(String args[]){  
+StringBuffer buffer = new StringBuffer("Hello");  
+buffer.delete(1,3);  
+System.out.println(buffer);//prints Hlo  
+}  
+}  
+```
+
+Output:
+Hlo 
+
+**StringBuffer reverse() Method**
+The reverse() method of the StringBuilder class reverses the current String.
+
+```
+class StringBufferExample5{  
+public static void main(String args[]){  
+StringBuffer buffer = new StringBuffer("Hello");  
+buffer.reverse();  
+System.out.println(buffer);//prints olleH  
+}  
+}  
+```
+
+Output: olleH
+
+## StringBuilder
+
+**StringBuilder Class:** Java StringBuilder class is used to create mutable (modifiable) String. The Java StringBuilder class is same as StringBuffer class except that it is non-synchronized. The function of StringBuilder is very much similar to the StringBuffer class.
+
+StringBuilder str = new StringBuilder();
+
+Example: The following is an example which implements the StringBuilder class.
+
+```
+class StringBuilder{  
+public static void main(String args[]){  
+StringBuilder builder =new StringBuilder("Hello ");  
+builder.append("Java");//now original string is changed  
+System.out.println(builder);//prints Hello Java  
+}  
+}  
+```
+Output:
+
+Hello Java
+
+String Builder have similar methods as String Buffer but StringBuilder have capacity() method as well.
+
+**StringBuilder capacity() method**
+The capacity() method of StringBuilder class returns the current capacity of the Builder. The default capacity of the Builder is 16. If the number of character increases from its current capacity, it increases the capacity by (oldcapacity*2)+2. For example if your current capacity is 16, it will be (16*2)+2=34.
+
+Example:
+
+```
+class StringBuilderExample{    
+public static void main(String args[]){    
+StringBuilder sb=new StringBuilder();    
+System.out.println(sb.capacity());//default 16    
+sb.append("Hello");    
+System.out.println(sb.capacity());//now 16    
+sb.append("Java is my favourite language");    
+System.out.println(sb.capacity());//now (16*2)+2=34 i.e (oldcapacity*2)+2    
+}    
+}    
+```
+
+## Difference Between StringBuffer and StringBuilder
+
+<table class="table table-bordered"><thead><tr><th style="width: 8.7075%;">Sr. No.</th><th style="text-align: center; width: 10.8843%;">Key</th><th style="text-align:center;">String Buffer</th><th style="text-align:center;">String Builder</th></tr></thead><tbody><tr><td style="text-align: center; width: 8.7075%;"><span style="font-weight: 400;">1</span><br></td><td style="text-align: center; width: 10.8843%;"><span style="font-weight: 400;">Basic</span><br></td><td><span style="font-weight: 400;">StringBuffer was introduced with the initial release of Java&nbsp;</span><br></td><td><span style="font-weight: 400;">It was introduced in Java 5</span><br></td></tr><tr><td style="text-align: center; width: 8.7075%;"><span style="font-weight: 400;">2</span><br></td><td style="width: 10.8843%;"><span style="font-weight: 400;">Synchronized</span><br></td><td><span style="font-weight: 400;">It is synchronized&nbsp;</span><br></td><td><span style="font-weight: 400;">It is not synchronized&nbsp;</span><br></td></tr><tr><td style="text-align: center; width: 8.7075%;">3</td><td style="text-align: center; width: 10.8843%;"><span style="font-weight: 400;">Performance&nbsp;</span><br></td><td><span style="font-weight: 400;">It is thread-safe. So, multiple threads can’t access at the same time, therefore, it is slow.</span><br></td><td><span style="font-weight: 400;">It is not thread-safe hence faster than String Buffer&nbsp;</span><br></td></tr><tr><td style="text-align: center; width: 8.7075%;">4</td><td style="text-align: center; width: 10.8843%;"><span style="font-weight: 400;">Mutable&nbsp;</span><br></td><td><span style="font-weight: 400;">It is mutable. We can modify string without creating an object&nbsp;</span><br></td><td><span style="font-weight: 400;">It is also mutable&nbsp;</span><br></tbody></table>
+
