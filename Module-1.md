@@ -311,5 +311,4 @@ mkdir makes a new directory.
 
 ![image](https://user-images.githubusercontent.com/109821019/220330739-22bed9a1-5797-439f-bfac-80f4817489b8.png)
 
-8. Git
 
