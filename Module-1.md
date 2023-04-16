@@ -33,23 +33,35 @@ it is used for:
 
 Git config: The git config command is a convenience function that is used to set Git configuration values on a global or local project level. Git config helps us to create a powerful, customized Git workflow. The git config command can accept arguments to specify which configuration level to operate on. The following configuration levels are available:
 
---local
+**--local**
 By default, git config will write to a local level if no configuration option is passed. Local level configuration is applied to the context repository git config gets invoked in. Local configuration values are stored in a file that can be found in the repo's .git directory: .git/config
  
---global
+**--global**
 Global level configuration is user-specific, meaning it is applied to an operating system user. Global configuration values are stored in a file that is located in a user's home directory. C:\Users\\.gitconfig on windows
- 
---system
+
+**--system**
 System-level configuration is applied across an entire machine. This covers all users on an operating system and all repos.The system level configuration file lives in a gitconfig file off the system root path.
 
 Some basic commands used with git config:
 
 `git config --global user.name "Kunal Bhade"`
+
 `git config --global user.email "kunalbhade2@gmail.com"`
 
 ![image](https://user-images.githubusercontent.com/109821019/219621856-faf1fadf-3081-46cb-a8db-2517ba4b02c9.png)
 
 Use global to set the username and e-mail for every repository on your computer. If you want to set the username/e-mail for just the current repo, you can remove global.
+
+**Git Config Commands:**
+There are several git config commands that allow you to view, set, and remove configuration settings. Here are some of the most commonly used commands:
+
+git config --list: This command lists all the configuration settings for the current repository.
+
+git config --global core.editor "nano": This command sets the default text editor for Git.
+
+git config --unset-all: This command removes all configuration settings for a repository.
+
+git config --edit: This command opens the Git configuration file in your default text editor, allowing you to edit it directly.
 
 # Repository:
 In Git, the repository is like a data structure used by VCS to store metadata for a set of files and directories. It contains the collection of the files as well as the history of changes made to those files. Repository in Git is considered as your project folder. A repository has all the project-related data. Distinct projects have distinct repositories.
@@ -62,30 +74,64 @@ Clone a remote repository (already exists on a server).
 In either case, you can start working on a Git repository.
 
 To initialize empty git repository:
-git init: This command is used to initialize an empty repository in git.
+
+**git init: **This command is used to initialize an empty repository in git.
 
 ![image](https://user-images.githubusercontent.com/109821019/220330859-9acf9364-9be8-413e-9867-fa56164abdd1.png)
 
 ## git commit
 It is used to record the changes in the repository. When we add a file in Git, it will take place in the staging area. A commit command is used to fetch updates from the staging area to the repository. Git considers each commit change point or "save point". It is a point in the project you can go back to if you find a bug, or want to make a change. When we commit , we should always include a message.
-`git commit`
+
+```
+git commit -m "Updated file1.txt" 
+```
+
+if message is not included it will open an editor to write message.
+```
+git commit
+```
 
 ![image](https://user-images.githubusercontent.com/109821019/220343027-16244c2e-6783-4187-a5ed-4cc248743878.png)
 
+```
+git commit -a
+```
+
+Commit a snapshot of all changes in the working directory. This only includes modifications to tracked files (those that have been added with git add at some point in their history).
+
+```
+git commit -m "commit message"
+```
+
+A shortcut command that immediately creates a commit with a passed commit message. By default, git commit will open up the locally configured text editor, and prompt for a commit message to be entered. Passing the -m option will include inline message.
+
+```
+git commit -am "commit message"
+```
+
+A power user shortcut command that combines the -a and -m options. This combination immediately creates a commit of all the staged files with a commit message.
+
+```
+git commit --amend
+```
+
+Passing this option will modify the last commit message.
+
+
 ## **GIT file Stage:-**
-1. Untracked files: Those files for which are not added on git  and git is not aware of those file but are available locally.
+1. **Untracked files:** Those files for which are not added on git  and git is not aware of those file but are available locally.
 
    ![image](https://user-images.githubusercontent.com/109821019/220329167-4cf57d4b-42a6-467c-89d9-f90faca8cca9.png)
 
 
-2. Unmodified: Files that are part of our git repository but we have not done any changes on that are Unmodified files. 
+2. **Unmodified:** Files that are part of our git repository but we have not done any changes on that are Unmodified files. 
 
 
-3. Modified: after changes in unmodified file it will treated as Modified files.
+3. **Modified:** after changes in unmodified file it will treated as Modified files.
 
    ![image](https://user-images.githubusercontent.com/109821019/220333010-5b6d2558-8e51-4cda-b8e8-039dbfe6f93d.png)
 
-4. Staged: After adding files to git it is available in staged area.
+4. **Staged:** After adding files to git it is available in staged area.
    ![image](https://user-images.githubusercontent.com/109821019/220323337-9ad31d97-ac2e-4115-8aab-4613548c8706.png)
 
 ## git.ignore
@@ -155,29 +201,61 @@ It will be used as follows:
 reset is the command we use when we want to move the repository back to a previous commit, discarding any changes made after that commit or
 git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.
 
-`git reset HEAD <filename>`
+There are three different modes of git reset: soft, mixed, and hard.
 
-`git reset HEAD~1`
+**git reset --soft:** This mode moves the HEAD pointer to the specified commit, but leaves the changes from subsequent commits in the staging area. This allows you to make changes to the staging area before committing the changes again.
+
+**git reset --mixed:** This mode is the default mode and moves the HEAD pointer to the specified commit and removes the changes from subsequent commits from the staging area. The changes will still be present in your working directory, and you can make changes to them before committing the changes again.
+
+**git reset --hard:** This mode moves the HEAD pointer to the specified commit and removes all changes from subsequent commits. This means that any changes you have made to the files in your working directory will be permanently lost.
 
 Command to Reset all the staging file
 `git reset --mixed OR git reset`
 
 HEAD~1 here means that we are going to remove the topmost commit or the latest commit that we have done.
-We cannot remove a specific commit with the help of git reset ,
+We cannot remove a specific commit with the help of git reset
 
 ## git revert
 git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.
 
 `git revert <commit id of the commit that needs to be removed>`
 
+Unlike git reset, git revert does not delete any commit history it creates a new commit that undoes the changes made by the specified commit, so we can view the history of both the original commit and the revert commit.
+
 Using git revert we can undo any commit , not like git reset where we could just remove “n” recent commits.
+
+Example:
+
+```
+git reset HEAD~1 // undo the last commit
+git revert HEAD // create a new commit that undoes the changes made in the last commit
+```
 
 ## Cherry Pick
 Cherry-picking in Git stands for applying some commit from one branch into another branch. In case you made a mistake and committed a change into the wrong branch, but do not want to merge the whole branch. You can revert the commit and apply it on another branch.
 
 ![image](https://user-images.githubusercontent.com/109821019/221854913-5abd9e92-fe8c-4663-81c8-977b0763296d.png)
 
-`git cherry-pick <commit id>  `
+Steps to use git cherry-pick:
+
+Be Ensure that you are on the branch where you want to apply the changes.
+
+```$ git checkout target_branch```
+
+Next, identify the commit hash of the commit that you want to cherry-pick. You can get the commit hash by running the git log command.
+```$ git log```
+
+Once you have the commit hash, use git cherry-pick command to apply the changes to the target branch.
+```$ git cherry-pick commit_hash```
+
+If the changes conflict with other changes in the target branch, Git will prompt you to resolve the conflicts. You will need to manually resolve the conflicts before proceeding.
+
+Finally, commit the changes with a new commit message.
+
+```$ git commit```
+
+Example:
+```git cherry-pick <commit id>```
 
 ## Merge conflicts
 Git can handle most merges on its own with automatic merging features. A conflict arises when two separate branches have made edits to the same line in a file, or when a file has been deleted in one branch but edited in the other. Conflicts will most likely happen when working in a team environment.
@@ -219,6 +297,7 @@ The git remote command lets you create, view, and delete connections to other re
 ![image](https://user-images.githubusercontent.com/109821019/221861565-2708914e-a430-4b0f-b1c9-c42fd3526ef4.png)
 
 To check the configuration of the remote server, run the git remote command. The git remote command allows accessing the connection between remote and local. 
+
 `git remote`
 
 git Remote Add
@@ -229,18 +308,23 @@ When we fetch a repository implicitly, git adds a remote for the repository. Als
 ## Pull and Push
 
 The pull command is used to access the changes (commits)from a remote repository to the local repository. It updates the local branches with the remote-tracking branches. Remote tracking branches are branches that have been set up to push and pull from the remote repository. 
+
 Command for Pull:
+
 `git pull  `
 
 Push:
 The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing
 
-Command
+Commands:
+
+```
 git push <remote> <branch>
 
 git push <remote> --force
 
 git push <remote> --all
+```
 
 ## Gitlab vs Github
 
