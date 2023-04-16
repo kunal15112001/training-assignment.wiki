@@ -11,7 +11,7 @@ Java's memory management consists of three main components:
 
 **Stack:** This is where method calls and local variables are stored. The stack is organized as a stack of frames, with each frame containing the state of a method invocation.
 
-**Method Area: **This is where class-level data is stored, such as class definitions, static variables, and method code.
+**Method Area:** This is where class-level data is stored, such as class definitions, static variables, and method code.
 When an object is created in Java, memory is allocated from the heap. When an object is no longer referenced by the program, it becomes eligible for garbage collection. The garbage collector periodically scans the heap for objects that are no longer referenced and frees up memory for new objects to be created.
 
 **Working of Garbage Collectors**
