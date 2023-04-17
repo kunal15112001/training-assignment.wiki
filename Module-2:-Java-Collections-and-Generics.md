@@ -7,7 +7,7 @@ When implementing the equals() method, it is important to also implement the has
 
 Example:
 
-```
+```Java
 public class Person {
     private int id;
     private String name;
@@ -35,7 +35,7 @@ The java.util package provides a set of classes that implement various collectio
 
 **Example:**
 
-```
+```Java
 List<String> myList = new ArrayList<String>();
 myList.add("John");
 myList.add("Mary");
@@ -66,7 +66,7 @@ Comparable is used when you want to define a default ordering for objects of a c
 
 Example:
 
-```
+```Java
 public class Person implements Comparable<Person> {
     private String name;
     private int age;
@@ -92,7 +92,7 @@ The Collections class provides a set of static methods that can be used to sort 
 
 **Example:**
 
-```
+```Java
 List<String> myList = new ArrayList<String>();
 myList.add("John");
 myList.add("Mary");
@@ -114,7 +114,7 @@ Generics are defined using angle brackets (< and >), and can be used with classe
 
 **Example:**
 
-```
+```Java
 public class Box<T> {
     private T item;
     
