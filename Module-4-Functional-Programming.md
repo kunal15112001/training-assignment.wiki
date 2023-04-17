@@ -25,7 +25,7 @@ In functional programming, a pure function is a function that has no side effect
 
 **Example**
 
-```
+```javaScript
 sum(x, y)           // sum is function taking x and y as arguments
    return x + y    // sum is returning sum of x and y without changing them
 }
@@ -35,7 +35,7 @@ The above function is a pure function as it takes two arguments and returns the 
 
 **Example for Impure function**
 
-```
+```javaScript
 let z;
 function notPure() {
    z = z + 10;
@@ -58,7 +58,7 @@ There are no “for” or “while” loop in functional languages. Iteration in
 
 **example of the recursive function:**
 
-```
+```javaScript
 fib(n)
     if (n <= 1)
         return 1;
@@ -69,7 +69,7 @@ fib(n)
 ### Immutability
 In functional programming, once a value is assigned to a variable, it cannot be changed. Instead, new values are created based on the old ones. 
 
-```
+```javaScript
 const numeralArray1 = [1, 2, 3];
 const numeralArray2 = numeralArray1.concat(4);
 
@@ -84,7 +84,7 @@ A higher-order function is a function that takes one or more functions as argume
 
 **Without Higher-order function**
 
-```
+```javaScript
 const array1 = [1, 2, 3];
 const array2 = [];
 for(let i = 0; i < array1.length; i++) {
@@ -97,7 +97,7 @@ console.log(arr2);
 
 **With Higher-order function map**
 
-```
+```javaScript
 const array1 = [1, 2, 3];
 const array2 = array1.map(function(item) {
   return item * 2;
@@ -108,7 +108,7 @@ console.log(array2);
 ### Function Composition
 Function composition is a technique where multiple functions are combined to create a new function. Output of one function is passed as Input to the next function, and so on this result. This technique can be used to create complex functions by chaining together simpler functions.
 
-```
+```javaScript
 function multiplyByTwo(x) {
   return x * 2;
 }
