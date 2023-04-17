@@ -127,5 +127,5 @@ output will be: 13
 
 ### Lazy Evaluation
 
-Lazy evaluation is an evaluation strategy which holds the evaluation of an expression until its value is needed. It avoids repeated evaluation. 
-It this expressions are evaluated only when they are actually required in program. this Optimize the program that may have expressions that are computationally expensive.
+Lazy evaluation is an evaluation strategy which holds the evaluation of an expression until its value is needed.It avoids repeated evaluation. 
+It this expressions are evaluated only when they are actually required in program. this Optimize the program that may have expressions that are computationally expensive. It is also called as call-by-need
