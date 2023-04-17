@@ -14,7 +14,7 @@ For serializing the object, we call the writeObject() method of ObjectOutputStre
 ObjectInputStream class.
 
 
-```
+```Java
 public final void writeObject(Object obj) throws IOException // deserialization
 
 public final Object readObject() throws IOException,ClassNotFoundException // for Serialization
@@ -28,7 +28,7 @@ The ObjectOutputStream class is used to write primitive data types, and Java obj
 
 Constructor of ObjectOutputStream class:
 
-```
+```Java
 public ObjectOutputStream(OutputStream out) throws IOException {}
 ```
 
@@ -36,7 +36,7 @@ public ObjectOutputStream(OutputStream out) throws IOException {}
 
 In this example, we are going to serialize the object of Student class from above code. The writeObject() method of ObjectOutputStream class provides the functionality to serialize the object. We are saving the state of the object in the file named hello.txt.
 
-```
+```Java
 import java.io.*;
 class Studentinfo implements Serializable
 {
@@ -82,13 +82,13 @@ This class has the function of doing the exact opposite function of what the Obj
 
 constructor of ObjectInputStream class.
 
-```
+```Java
 public ObjectInputStream(InputStream in) throws IOException {}
 ```
 
 Example for Deserialization in Java:
 
-```
+```Java
 import java.io.*;
 
 class Studentinfo implements Serializable
