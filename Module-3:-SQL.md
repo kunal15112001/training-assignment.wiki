@@ -29,7 +29,7 @@ SQL data types are used to define the type of data that can be stored in a datab
 Most of the actions you need to perform on a database are done with SQL commands.
 Here is an example of basic syntax for querying data from a table:
 
-```
+```SQL
 SELECT column1, column2, ...
 FROM table_name
 WHERE condition;
@@ -39,18 +39,18 @@ WHERE condition;
 * FROM is used to specify the table from which you want to retrieve the data.
 * WHERE is used to filter the data based on a condition.
 
-Select Distinct Statement
+**Select Distinct Statement**
 
 The SELECT DISTINCT statement is used to return only different values.
 
-``` 
+```SQL
 SELECT DISTINCT Syntax
 SELECT DISTINCT column1, column2, ...
 FROM table_name;
 ```
 
 ## Create Table
-```
+```SQL
 Create a table in a database using the CREATE TABLE statement. Here is an example:
 CREATE TABLE table_name (
 column1 datatype,
@@ -66,7 +66,7 @@ It is possible to write the INSERT INTO statement in two ways:
 
 1. Specify both the column names and the values to be inserted:
 
-```
+```SQL
 INSERT INTO table_name (column1, column2, column3, ...)
 VALUES (value1, value2, value3, ...);
 ```
@@ -74,7 +74,7 @@ VALUES (value1, value2, value3, ...);
 2. If you are adding values for all the columns of the table, you do not need to specify the column names in the SQL query.
 make sure the order of the values is in the same order as the columns in the table.
 
-```
+```SQL
 INSERT INTO table_name
 VALUES (value1, value2, value3, ...);
 ```
@@ -82,7 +82,7 @@ VALUES (value1, value2, value3, ...);
 ## WHERE
 The WHERE clause is used to filter the data based on a condition. It is used to retrieve only the records that meet a certain condition.
 
-```
+```SQL
 SELECT column_name
 FROM table_name
 WHERE condition;
@@ -91,7 +91,8 @@ WHERE condition;
 ## Update Table
 You can update data in a table using the UPDATE statement.
 
-```UPDATE table_name
+```SQL
+UPDATE table_name
 SET column1 = new_value1, column2 = new_value2, ...
 WHERE condition;
 ```
@@ -100,7 +101,7 @@ WHERE condition;
 
 You can delete data from a table using the DELETE FROM statement.
 
-``` 
+```SQL
 DELETE FROM table_name
 WHERE condition;
 ```
@@ -111,7 +112,7 @@ The AND and OR operators are used to filter records based on more than one condi
 
 1. The AND operator displays a record if all the conditions separated by AND are TRUE.
 
-```
+```SQL
 SELECT column1, column2, ...
 FROM table_name
 WHERE condition1 AND condition2 AND condition3 ...;
@@ -119,13 +120,14 @@ WHERE condition1 AND condition2 AND condition3 ...;
 
 2. The OR operator displays a record if any of the conditions separated by OR is TRUE.
 
-```SELECT column1, column2, ...
+```SQL
+SELECT column1, column2, ...
 FROM table_name
 WHERE condition1 OR condition2 OR condition3 ...;
 ```
 
 3. The NOT operator displays a record if the condition(s) is NOT TRUE.
-```
+```SQL
 SELECT column1, column2, ...
 FROM table_name
 WHERE NOT condition;
@@ -134,7 +136,7 @@ WHERE NOT condition;
 ## ORDER BY
 The ORDER BY clause is used to sort the data in ascending or descending order based on one or more columns.
 
-```
+```SQL
 SELECT column_name
 FROM table_name
 ORDER BY column_name ASC|DESC;
@@ -143,18 +145,17 @@ ORDER BY column_name ASC|DESC;
 ## LIMIT
 The LIMIT clause is used to limit the number of records returned by a query. It is useful when you want to retrieve only a subset of the data. Here is an 
 example:
-```
+
+```SQL
 SELECT column_name 
 FROM table_name
 LIMIT 3;
 ```
 
-
-
 ## GROUP BY
 The GROUP BY clause is used to group the data by one or more columns. It is used with aggregate functions, such as SUM, COUNT, AVG, MIN, and MAX, to calculate summary information for each group.
 
-```
+```SQL
 SELECT column_name, SUM(column_name)
 FROM table_name
 GROUP BY column_name;
@@ -163,7 +164,7 @@ GROUP BY column_name;
 ## HAVING
 The HAVING clause is used to filter the results of a GROUP BY query based on a condition. It is used to retrieve only the groups that meet a certain condition.
 
-```
+```SQL
 SELECT column_name, SUM(column_name)
 FROM table_name
 GROUP BY column_name
@@ -175,12 +176,12 @@ HAVING condition;
 The MIN and MAX functions are used to retrieve the smallest and largest values from a column in a database table. 
 Syntax:
 
-```
+```SQL
 SELECT MIN(column_name)
 FROM table_name;
 ```
 
-```
+```SQL
 SELECT MAX(column_name)
 FROM table_name;
 ```
@@ -189,17 +190,18 @@ In the above syntax, column_name is the name of the column from which you want t
 
 ## COUNT, AVG, and SUM
 The COUNT, AVG, and SUM functions are used to perform calculations on a set of data in a column of a database table.
-```
+
+```SQL
 SELECT COUNT(column_name)
 FROM table_name;
 ```
 
-```
+```SQL
 SELECT AVG(column_name)
 FROM table_name;
 ```
 
-```
+```SQL
 SELECT SUM(column_name)
 FROM table_name;
 ```
@@ -252,7 +254,7 @@ There are two wildcards often used in conjunction with the LIKE operator:
 
 **Syntax:**
 
-```
+```SQL
 SELECT column_name
 FROM table_name
 WHERE column_name LIKE 'pattern%';
@@ -263,14 +265,15 @@ In the above syntax, column_name is the name of the column that you want to sear
 ## IN and BETWEEN
 The IN operator is used to specify multiple values in a WHERE clause. It is often used to filter data based on a list of values.
 
-```
+```SQL
 SELECT column_name
 FROM table_name
 WHERE column_name IN (value1, value2, ...);
 ```
 
 The BETWEEN operator is used to filter data based on a range of values. It is often used to filter data based on a range of dates or numerical values.
-```
+
+```SQL
 SELECT column_name
 FROM table_name
 WHERE column_name BETWEEN value1 AND value2;
@@ -284,7 +287,7 @@ In above, column_name is the name of the column that you want to filter, table_n
 * Aliases are often used to make column names more readable.
 * An alias only exists for the duration of that query.
 
-```
+```SQL
 SELECT column_name AS alias_name
 FROM table_name AS alias_name;
 ```
@@ -293,7 +296,7 @@ FROM table_name AS alias_name;
 The UNION operator is used to combine the results of two or more SELECT statements into a single result set.
 It is neccesary that both table have same number of columns
 
-```
+```SQL
 SELECT column1, column2
 FROM table1
 UNION
@@ -304,7 +307,8 @@ In the above syntax, column1 and column2 are the columns that you want to select
 
 ## UNION ALL
 The UNION ALL command combines the result set of two or more SELECT statements (allows duplicate values).
-```
+
+```SQL
 SELECT column1, column2
 FROM table1
 UNION ALL
@@ -317,7 +321,7 @@ FROM table2;
 The EXISTS operator is used to test for the existence of any record in a subquery.
 The EXISTS operator returns TRUE if the subquery returns one or more records.
 
-```
+```SQL
 SELECT column_name(s)
 FROM table_name
 WHERE EXISTS
@@ -332,7 +336,8 @@ SQL ANY compares a value of the first table with all values of the second table 
 ANY means that the condition will be true if the operation is true for any of the values in the range.
 
 Syntax:
-```
+
+```SQL
 SELECT column_name(s)
 FROM table_name
 WHERE column_name operator ANY
@@ -344,7 +349,7 @@ WHERE column_name operator ANY
 ALL Operator:
 SQL ALL compares a value of the first table with all values of the second table and returns the row if there is a match with all values.
 Syntax:
-```
+```SQL
 SELECT ALL column_name(s)
 FROM table_name
 WHERE condition;
@@ -355,7 +360,7 @@ The CASE is a statement that operates if-then-else type of logical queries. This
 
 **Syntax:**
 
-```
+```SQL
 CASE <expression>  
   
 WHEN condition_1 THEN statement_1  
@@ -369,7 +374,7 @@ END;
 
 **Example:**
 
-```
+```SQL
 SELECT Roll_No, Stu_Name, Stu_Subject, Stu_marks,  
 CASE  
 WHEN Marks >= 50 THEN 'Student_Passed'  
@@ -391,7 +396,7 @@ So if you have an SQL query that you write over and over again, save it as a sto
 You can also pass parameters to a stored procedure, so that the stored procedure can act based on the parameter value(s) that is passed.
 
 **Syntax:**
-```
+```SQL
 CREATE PROCEDURE procedure_name
 AS
 sql_statement
@@ -399,7 +404,7 @@ GO;
 ```
 
 **Execute a Stored Procedure**
-```
+```SQL
 EXEC procedure_name;
 ```
 
@@ -418,7 +423,7 @@ Joins are used to combine data from two or more tables based on a common column.
 
 Syntax:
 
-```
+```SQL
 SELECT column_name(s)
 FROM table1
 INNER JOIN table2
@@ -431,7 +436,7 @@ The SQL LEFT JOIN joins two tables based on a common column, and selects records
 ![image](https://user-images.githubusercontent.com/109821019/229991509-6bd263a1-132d-4716-89c5-987d992887c6.png)
 
 Syntax:
-```
+```SQL
 SELECT column_name(s)
 FROM table1
 LEFT JOIN table2
@@ -445,7 +450,7 @@ The SQL RIGHT JOIN joins two tables based on a common column, and selects record
 
 Syntax:
 
-```
+```SQL
 SELECT column_name(s)
 FROM table1
 RIGHT JOIN table2
@@ -457,7 +462,7 @@ ON table1.column_name = table2.column_name;
 ![image](https://user-images.githubusercontent.com/109821019/229990561-aaf161a8-237e-4960-b85b-05fd168e8a51.png)
 
 Syntax:
-```
+```SQL
 SELECT column_name(s)
 FROM table1
 FULL OUTER JOIN table2
@@ -468,36 +473,42 @@ WHERE condition;
 ### CREATE Database 
 The CREATE DATABASE statement is used to create a new SQL database.
 
-```CREATE DATABASE database_name; ```
+```SQL
+CREATE DATABASE database_name; 
+```
 
 ### USE Database
 The USE statement is used to select a specific database to work with. Once you select a database using the USE statement, all subsequent SQL statements will be executed in that database until you change the database again.
 
-```
+```SQL
 USE database_name;
 ```
 
 ### DROP Database
 The DROP DATABASE statement is used to drop an existing SQL database.
 
-```DROP DATABASE database_name;```
+```SQL
+DROP DATABASE database_name;
+```
 
 ### RENAME Database
 The Rename Database statement in SQL is used to change the name of the existing database.
 
-```RENAME DATABASE old_database_name TO new_database_name;```
+```SQL
+RENAME DATABASE old_database_name TO new_database_name;
+```
 
 ### DROP Table
 The DROP TABLE statement is used to drop an existing SQL table.
 
-```
+```SQL
 DROP TABLE Table_Name;
 ```
 
 ### TRUNCATE Table
 The TRUNCATE TABLE command deletes the data inside a table, but not the table itself.
 
-```
+```SQL
 TRUNCATE TABLE table_name;
 ```
 
@@ -505,7 +516,7 @@ TRUNCATE TABLE table_name;
 The ALTER TABLE statement is used to add, delete, or modify columns in an existing table.
 The ALTER TABLE statement is also used to add and drop various constraints on an existing table.
 
-```
+```SQL
 ALTER TABLE table_name
 Action(like Delete, update, add etc);
 ```
@@ -518,7 +529,7 @@ Constraints are commonly used in SQL:
 
 **NOT NULL -** The NOT NULL constraint enforces a column to NOT accept NULL values.
 
-```
+```SQL
 CREATE TABLE table_name (
     ColumnName1 datatype NOT NULL,
     ColumnName2 datatype NOT NULL,
@@ -529,7 +540,7 @@ CREATE TABLE table_name (
 
 **UNIQUE -** Ensures that all values in a column are different
 
-```
+```SQL
 CREATE TABLE Table_name (
   ColumnName1 datatype UNIQUE, 
   ColumnName2 datatype,
@@ -539,7 +550,7 @@ CREATE TABLE Table_name (
 
 **PRIMARY KEY -** The PRIMARY KEY constraint uniquely identifies each record in a table. It must contain UNIQUE values, and cannot contain NULL values.
 
-```
+```SQL
 CREATE TABLE table_name (
     column1 datatype PRIMARY KEY,
     column2 datatype,
@@ -553,14 +564,14 @@ The table with the foreign key is called the child table, and the table with the
 
 To create a foreign key in SQL, you can use the FOREIGN KEY constraint. The syntax for creating a foreign key is as follows:
 
-```
+```SQL
 CREATE TABLE table1 (
     column1 datatype PRIMARY KEY,
     ...
 );
 ```
 
-```
+```SQL
 CREATE TABLE table2 (
     column1 datatype PRIMARY KEY,
     FOREIGN KEY (column_name) REFERENCES table1 (column_name),
@@ -573,7 +584,7 @@ In the above syntax, table1 is the table that contains the primary key, and tabl
 **DEFAULT Constraint**
 The DEFAULT constraint is used to set a default value for a column. The default value will be added to all new records, if no other value is specified.
 
-```
+```SQL
 ALTER TABLE Persons
 ALTER City SET DEFAULT 'Indore';
 ```
@@ -582,7 +593,7 @@ It will Set the dafault value of City to "Indore".
 ### Index
 The Index in SQL is a special table used to speed up the searching of the data in the database tables. It also retrieves a vast amount of data from the tables frequently.
 
-```
+```SQL
 CREATE INDEX index_name ON table_name (column_name);
 ```
 
@@ -591,7 +602,7 @@ In the above syntax, index_name is the name of the index, table_name is the name
 ### Auto Increment
 Auto increment is a feature in SQL that automatically generates a unique numeric value for a column whenever a new row is inserted into a table.
 
-```
+```SQL
 CREATE TABLE table_name (
     column1 INT PRIMARY KEY AUTO_INCREMENT,
     column2 datatype,
@@ -606,7 +617,7 @@ In the above syntax, column1 is the column that you want to designate as the aut
 A View is a virtual table based on the result-set of an SQL statement. A view contains rows and columns, just like a real table. The fields in a view are fields from one or more real tables in the database. 
 You can add SQL statements and functions to a view and present the data as if the data were coming from one single table.
 
-```
+```SQL
 CREATE VIEW view_name AS
 SELECT column1, column2, ...
 FROM table_name
