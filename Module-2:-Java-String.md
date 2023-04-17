@@ -13,7 +13,7 @@ String s=new String(ch);
 
 example:
 
-```
+```Java
 public class StringDemo {
 
    public static void main(String args[]) {
@@ -31,7 +31,7 @@ The Java String class concat() method combines specified string at the end of th
 
 Example: 
 
-```
+```Java
 public class ConcatExample{
 public static void main(String args[]){
 String s1="Hello";
@@ -45,7 +45,7 @@ Output: HelloJava
 
 Example:
 
-```
+```Java
 public class CharAtExample{  
 public static void main(String args[]){  
 String name="Kunal";  
@@ -66,7 +66,7 @@ if s1 == s2, it returns 0
 
 Example:
 
-```
+```Java
 public class CompareToExample{  
 public static void main(String args[]){  
 String s1="hello";  
@@ -86,7 +86,7 @@ System.out.println(s1.compareTo(s4));//-1 because "l" is 1 times lower than "m"
 
 Example:
 
-```
+```Java
 public class LengthExample{  
 public static void main(String args[]){  
 String s1="java";  
@@ -100,7 +100,7 @@ System.out.println("string length is: "+s2.length());//6 is the length of python
 
 Example:
 
-```
+```Java
 public class EqualsExample{  
 public static void main(String args[]){  
 String s1="javatpoint";  
@@ -117,7 +117,7 @@ System.out.println(s1.equals(s4));//false because content is not same
 The Java String class isEmpty() method checks if the input string is empty or not. Note that here empty means the number of characters contained in a string is zero.
 
 Example:
-```
+```Java
 public class IsEmptyExample{  
 public static void main(String args[]){  
 String s1="";  
@@ -132,7 +132,7 @@ System.out.println(s2.isEmpty());
 
 Example
 
-```
+```Java
 class Main {
   public static void main(String[] args) {
     String text = "Java is a programming language";
@@ -156,7 +156,7 @@ We pass beginIndex and endIndex number position in the Java substring method whe
 
 Example
 
-```
+```Java
 public class SubstringExample{  
 public static void main(String args[]){  
 String s1="Kunal";  
@@ -176,7 +176,7 @@ The java.lang.String class implements Serializable, Comparable and CharSequence 
 
 Example:To implement the StringBuffer class
 
-```
+```Java
 class StringBuffer{  
 public static void main(String args[]){  
 StringBuffer buffer = new StringBuffer("Hello");  
@@ -195,7 +195,7 @@ String Buffer have methods like append, Insert, replace , delete,
 **StringBuffer insert() Method**: The insert() method inserts the given String with this string at the given position.
 
 
-```
+```Java
 class StringBufferExample{  
 public static void main(String args[]){  
 StringBuffer buffer = new StringBuffer("Hello ");  
@@ -209,7 +209,7 @@ System.out.println(buffer);//prints HJavaello
 The replace() method replaces the given String from the specified beginIndex and endIndex.
 
 
-```
+```Java
 class StringBufferExample3{  
 public static void main(String args[]){  
 StringBuffer buffer = new StringBuffer("Hello");  
@@ -222,7 +222,7 @@ System.out.println(buffer);//prints HJavalo
 **StringBuffer delete() Method**
 The delete() method of the StringBuffer class deletes the String from the specified beginIndex to endIndex.
 
-```
+```Java
 class StringBufferExample4{  
 public static void main(String args[]){  
 StringBuffer buffer = new StringBuffer("Hello");  
@@ -238,7 +238,7 @@ Hlo
 **StringBuffer reverse() Method**
 The reverse() method of the StringBuilder class reverses the current String.
 
-```
+```Java
 class StringBufferExample5{  
 public static void main(String args[]){  
 StringBuffer buffer = new StringBuffer("Hello");  
@@ -258,7 +258,7 @@ StringBuilder str = new StringBuilder();
 
 Example: The following is an example which implements the StringBuilder class.
 
-```
+```Java
 class StringBuilder{  
 public static void main(String args[]){  
 StringBuilder builder =new StringBuilder("Hello ");  
@@ -278,7 +278,7 @@ The capacity() method of StringBuilder class returns the current capacity of the
 
 Example:
 
-```
+```Java
 class StringBuilderExample{    
 public static void main(String args[]){    
 StringBuilder sb=new StringBuilder();    
