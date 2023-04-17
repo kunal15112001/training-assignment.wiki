@@ -7,7 +7,7 @@ Threads can be used to perform complicated tasks in the background without inter
 There are two ways to create a thread.
 It can be created by extending the Thread class and overriding its run() method:
 
-```
+```Java
 public class Main extends Thread {
   public void run() {
     System.out.println("This code is running in a thread");
@@ -17,7 +17,7 @@ public class Main extends Thread {
 
 Another way to create a thread is to implement the Runnable interface:
 
-```
+```Java
 public class Main implements Runnable {
   public void run() {
     System.out.println("This code is running in a thread");
@@ -28,7 +28,7 @@ public class Main implements Runnable {
 **Running Threads**
 If the class extends the Thread class, the thread can be run by creating an instance of the class and call its start() method:
 
-```
+```Java
 public class Main extends Thread {
   public static void main(String[] args) {
     Main thread = new Main();
@@ -46,7 +46,7 @@ A thread can be in one of several states at any given time. The Thread class def
 
 1. **New:** The thread is in this state before it has been started.
 2. **Runnable:** The thread is in this state when it is eligible for execution but waiting to execute on the CPU.
-3.** Blocked:** The thread is in this state when it is waiting for a monitor lock to be released.
+3. ** Blocked:** The thread is in this state when it is waiting for a monitor lock to be released.
 4. **Waiting:** The thread is in this state when it is waiting indefinitely for another thread to perform a specific action.
 5. **Timed Waiting:** The thread is in this state when it is waiting for a specific amount of time for another thread to perform a specific action.
 6. **Terminated:** The thread is in this state when it has completed its execution or has been stopped.
@@ -67,7 +67,7 @@ The notify() method of thread class is used to wake up a single thread. This met
 * **yield():** This method causes the currently executing thread to pause and allows other threads to execute
 * **join():** This method waits for the completion of the specified thread.
 
-```
+```Java
 public class MyThread extends Thread {
     public void run() {
         synchronized(this) {
@@ -102,7 +102,7 @@ Following is the general form of the synchronized statement −
 
 **Syntax**
 
-```
+```Java
 synchronized(objectidentifier) {
    // Access shared variables and other shared resources
 }
@@ -112,7 +112,7 @@ Example:
 
 **Understanding the problem without Synchronization**
 
-```
+```Java
 class Table{  
 void printTable(int n){//method not synchronized  
    for(int i=1;i<=5;i++){  
@@ -181,7 +181,7 @@ Output:
 
 **example of java synchronized method**
 
-```
+```Java
 class Table{  
  synchronized void printTable(int n){//synchronized method  
    for(int i=1;i<=5;i++){  
