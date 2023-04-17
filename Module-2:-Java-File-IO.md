@@ -4,7 +4,7 @@ The File class of the java.io package is used to perform various operations on f
 
 Example:
 
-```
+```Java
 // Importing File Class
 import java.io.File;
 // File name specified
@@ -83,7 +83,7 @@ Create a File operation is performed to create a new file. We use the createNewF
 
 example:
 
-```
+```Java
 // importing the File class
 import java.io.File;
 class Main {
@@ -111,7 +111,7 @@ class Main {
 
 Example:
 
-```
+```Java
 // Importing the FileWriter class  
 import java.io.FileWriter;   
    
@@ -142,7 +142,7 @@ class WriteToFile {
 
 Example:
 
-```
+```Java
 import java.io.File;   
 // Importing FileNotFoundException class for handling errors  
 import java.io.FileNotFoundException;   
@@ -173,7 +173,7 @@ false if the file does not exist.
 
 Example:
 
-```
+```Java
 import java.io.File;
 
 class Main {
@@ -200,7 +200,7 @@ class Main {
 
 Example:
 
-```
+```Java
 import java.io.FileInputStream;  
 public class DataStreamExample {  
      public static void main(String args[]){    
@@ -229,7 +229,7 @@ The FileOutputStream class provides implementations for different methods presen
 
 Example:
 
-```
+```Java
 import java.io.FileOutputStream;  
 public class FileOutputStreamExample {  
     public static void main(String args[]){    
