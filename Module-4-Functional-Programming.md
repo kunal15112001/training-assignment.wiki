@@ -1,35 +1,48 @@
 # **Functional Programming**
-Functional programming (often abbreviated FP) is the process of building software by composing pure functions, mutable data, and side-effects. Functional programming is declarative rather than imperative, and application state flows through pure functions. Contrast with object oriented programming, where application state is usually shared and colocated with methods in objects.
+Functional programming is a programming paradigm where composing functions becomes the main driving force behind the development. It is a declarative type of programming style that focuses on what to solve rather than how to solve. It the use of pure functions, avoiding shared state, mutable data, and side-effects
 
-Functional programming languages focus on declarations.Functions are also treated like first-class citizens—meaning they can pass as arguments, return from other functions, and attach to names.
+Functional programming languages focus on declarations. Functions are also treated like first-class citizens—meaning they can pass as arguments, return from other functions.
 
-**Best Practices for Functional Programming**
+The first high-level functional programming language, developed in the 1950s, was LISP. 
+
+**Concepts of functional programming:**
+
 * Pure functions
+* Recursion
+* Immutability
+* Higher-order functions
 * Function composition
-* Avoid shared state
-* Avoid mutating state
-* Avoid side effects
+* Lazy Evaluation
 
-## Pure Functions
+### Pure Functions
 
 A pure function is a function which:
 
 * when Given the same inputs, always returns the same output, and
 * Has no side-effects
 
-Pure functions have lots of properties that are important in functional programming, including referential transparency (you can replace a function call with its resulting value without changing the meaning of the program).
-
-in other words
-
-In functional programming, a pure function is a function that has no side effects and always produces the same output for the same input. It means that a pure function only relies on its input and doesn't modify any external state or variables.
+In functional programming, a pure function is a function that has no side effects and always produces the same output for the same input. It means that a pure function only relies on its input and doesn't modify any external state or variables. 
 
 **Example**
 
 ```
-function add(a, b) {
-  return a + b;
+sum(x, y)           // sum is function taking x and y as arguments
+   return x + y    // sum is returning sum of x and y without changing them
 }
 ```
+
+The above function is a pure function as it takes two arguments and returns the sum of those arguments without modifying any external data.
+
+**Example for Impure function**
+
+```
+let z;
+function notPure() {
+   z = z + 10;
+}
+```
+
+The above function is not a pure function as it modifies an external variable z and has side effects.
 
 In functional programming, pure functions are preferred because they are easier to reason about, test and maintain. They are also more composable, which means that we can combine them to create more complex functions without worrying about side effects or unexpected interactions with other parts of the program.
 
@@ -37,16 +50,82 @@ Pure Functions are preferred in functional programming because
 
 * They are easier to reason about, test and maintain.**
 * Pure functions have no side effects and always produce the same output for the same input.**
-*Pure functions are more composable, allowing for the creation of complex functions without worrying about side effects or unexpected interactions with other parts of the program.**
+* Pure functions are more composable, allowing for the creation of complex functions without worrying about side effects or unexpected interactions with 
+  other parts of the program.**
 
-## Avoiding Shared state
-Shared state is any variable, object, or memory space that exists in a shared scope, or as the property of an object being passed between scopes. A shared scope can include global scope or closure scopes. Often, in object oriented programming, objects are shared between scopes by adding properties to other objects.
+### Recursion 
+There are no “for” or “while” loop in functional languages. Iteration in functional languages is implemented through recursion. Recursive functions repeatedly call themselves, until it reaches the base case. It solves problems by breaking into Problems in Sub problems.
 
-The problem with shared state is that in order to understand the effects of a function, you have to know the entire history of every shared variable that the function uses or affects.
+**example of the recursive function:**
 
-## Immutability
-This means that once a value is assigned to a variable, it cannot be changed. Instead, new values are created based on the old ones. 
+```
+fib(n)
+    if (n <= 1)
+        return 1;
+    else
+        return fib(n - 1) + fib(n - 2);
+```
 
-## Pure functions
-These are functions that do not have any side effects and always return the same output given the same input. Pure functions are easy to test and reason about because they have no hidden dependencies or state.
+### Immutability
+In functional programming, once a value is assigned to a variable, it cannot be changed. Instead, new values are created based on the old ones. 
 
+```
+const numeralArray1 = [1, 2, 3];
+const numeralArray2 = numeralArray1.concat(4);
+
+console.log(numeralArray1); // [1, 2, 3]
+console.log(numeralArray2); // [1, 2, 3, 4]
+```
+
+In the above example, we create a new array (numeralArray2) by concatenating a new element to numeralArray1, instead of modifying numeralArray1 directly.
+
+### Higher-order functions.
+A higher-order function is a function that takes one or more functions as arguments or returns a function as its result. Higher-order functions are used to compose functions and enable function reuse.
+
+**Without Higher-order function**
+
+```
+const array1 = [1, 2, 3];
+const array2 = [];
+for(let i = 0; i < array1.length; i++) {
+  array2.push(array1[i] * 2);
+}
+
+// prints [ 2, 4, 6 ]
+console.log(arr2);
+```
+
+**With Higher-order function map**
+
+```
+const array1 = [1, 2, 3];
+const array2 = array1.map(function(item) {
+  return item * 2;
+});
+console.log(array2);
+```
+
+### Function Composition
+Function composition is a technique where multiple functions are combined to create a new function. Output of one function is passed as Input to the next function, and so on this result. This technique can be used to create complex functions by chaining together simpler functions.
+
+```
+function multiplyByTwo(x) {
+  return x * 2;
+}
+
+function addThree(x) {
+  return x* 2;
+}
+
+const multiplyByTwoandaddThree = function(x)
+{
+return addThree(multiplyByTwo(x));
+}
+console.log(mutiplyByTwoandaddThree(5));
+```
+output will be: 13
+
+### Lazy Evaluation
+
+Lazy evaluation is an evaluation strategy which holds the evaluation of an expression until its value is needed. It avoids repeated evaluation. 
+It this expressions are evaluated only when they are actually required in program. this Optimize the program that may have expressions that are computationally expensive.
