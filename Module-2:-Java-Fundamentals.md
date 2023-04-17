@@ -234,7 +234,7 @@ Here, if objectName is an instance of className, the operator returns true. Othe
 
 Code:
 
-```
+```Java
 class Simple{  
 
  public static void main(String args[]){  
@@ -309,7 +309,7 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 
 Code:
 
- ```
+ ```Java
       public class AndExample{
 
          public static void main(String args[]) {
@@ -365,7 +365,7 @@ The operator is applied between two Boolean expressions. It is denoted by the tw
 
 Code:
 
-```
+```Java
   public  class OrExample {
 
       public  static  void main(String args[]) {
@@ -399,7 +399,7 @@ variable = (condition) ? expression1 : expression2
 
 Code:
 
-```  
+```Java
 public class OperatorExample {
 
       public  static void main(String args[]) {
@@ -442,7 +442,7 @@ Logical operators are used to check whether an expression is true or false. They
 
 Example:
 
-```
+```Java
     class Main {
     public static void main(String[] args) {
 
@@ -495,7 +495,7 @@ Arithmetic operators are used to perform arithmetic operations on variables and 
 
 Code:
 
-```
+```Java
   class Main {
     public static void main(String[] args) {
   
@@ -543,7 +543,7 @@ It is the most basic statement among all control flow statements in Java. It eva
 
 Syntax for if statement:-
 
-```
+```Java
 if(condition) {    
 
 statement 1; //executes when condition is true   
@@ -557,7 +557,7 @@ The if statement executes a certain section of code if the test expression is ev
 
 Syntax:
 
-```
+```Java
 if(condition) {    
 statement 1; //executes when condition is true   `
 }
@@ -571,7 +571,7 @@ The if-else-if statement contains the if-statement followed by multiple else-if 
 
 Syntax of if-else-if statement is given below.
 
-```
+```Java
 if(condition 1) {   
 statement 1; //executes when condition 1 is true   `
 }  
@@ -589,7 +589,7 @@ In nested if-statements, the if statement can contain a if or if-else statement 
 
 Syntax of Nested if-statement is.
 
-```
+```Java
 if(condition 1) {    
 statement 1; //executes when condition 1 is true 
 if(condition 2) {  
@@ -606,7 +606,7 @@ In Java, Switch statements are similar to if-else-if statements. The switch stat
 
 Syntax:
 
-```
+```Java
 switch (expression){  
 
     case value1:  
@@ -639,7 +639,7 @@ A while loop in java programming repeatedly executes a target statement as long 
 
 Syntax:
 
-```
+```Java
 while (boolean condition)
 {
 statements..
@@ -652,7 +652,7 @@ It is also known as the exit-controlled loop since the condition is not checked 
 
 Syntax:
 
- ```
+ ```Java
 do{
 statements..
   }
@@ -662,7 +662,7 @@ while (condition);
 * **for loop:** Java for loop is used to run a block of code for a certain number of times. 
 Syntax:
 
-```
+```Java
 for (initialization condition; testing condition;increment/decrement)
 {
 statement(s)
@@ -673,7 +673,7 @@ statement(s)
 
 Syntax:
 
-```
+```Java
 for(dataType item : array) {
     ...
 }
@@ -685,7 +685,7 @@ for(dataType item : array) {
 
 Example:
  
-```
+```Java
 class Main{
   public static void main(String[] args)
 	{
@@ -707,7 +707,7 @@ Output: 1 2 3 4 Out of loop
 
 Example:
 
-```
+```Java
 class Demo {
 	public static void main(String args[])
 	{
@@ -735,7 +735,7 @@ The try-catch block in Java is used to catch exceptions that may be thrown by a 
 
 Example:
 
-```
+```Java
 try {
     // Code that might throw an exception`
 } catch (ExceptionType e) {
@@ -760,7 +760,7 @@ catch | The "catch" block is used to handle the exception. It must be preceded b
 
 Example:
 
-```
+```Java
 try (BufferedReader reader = new BufferedReader(new FileReader("file.txt"))) {
 // Code that reads from the file
 } catch (IOException e) {
@@ -773,7 +773,7 @@ The finally block in Java is used to execute code that should always be executed
 
 Example:
 
-```
+```Java
 try {
     // Code that might throw an exception`
     } catch (ExceptionType e) {
@@ -793,7 +793,7 @@ The Java exception hierarchy is a tree-like structure that represents the relati
 
 We can create our own exceptions that are derived classes of the Exception class. Creating our own Exception is known as custom exception or user-defined exception. Basically, Java custom exceptions are used to customize the exception according to user need. Using the custom exception, we can have your own exception and message. 
 
-```
+```Java
 public class MyException extends Exception {
     public MyException(String message) {
         super(message);
