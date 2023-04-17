@@ -20,7 +20,7 @@ To display the current date, import the java.time.LocalDate class, and use its n
 
 **Example**
 
-```
+```Java
 import java.time.LocalDate; // import the LocalDate class
 
 public class Main {
@@ -40,7 +40,7 @@ To display the current time (hour, minute, second, and nanoseconds), import the 
 
 **Example**
 
-```
+```Java
 import java.time.LocalTime; // import the LocalTime class
 
 public class Main {
@@ -60,7 +60,7 @@ To display the current date and time, import the java.time.LocalDateTime class, 
 
 **Example**
 
-```
+```Java
 import java.time.LocalDateTime; // import the LocalDateTime class
 
 public class Main {
@@ -80,7 +80,7 @@ To parse a string into a Date object, you can use the SimpleDateFormat class. Th
 
 **Example:**
 
-```
+```Java
 String dateString = "2023-03-05";
 SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 Date date = dateFormat.parse(dateString);
@@ -90,7 +90,7 @@ To convert a Date object to a string, you can use the SimpleDateFormat class aga
 
 **Example:**
 
-```
+```Java
 Date date = new Date();
 SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 String dateString = dateFormat.format(date);
