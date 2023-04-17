@@ -404,6 +404,7 @@ GO;
 ```
 
 **Execute a Stored Procedure**
+
 ```SQL
 EXEC procedure_name;
 ```
