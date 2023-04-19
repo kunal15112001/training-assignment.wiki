@@ -3,14 +3,18 @@ The wrapper class in Java provides the mechanism to convert primitive into objec
 
 An autoboxing and unboxing feature convert primitives into objects and objects into primitives automatically. The automatic conversion of primitive into an object is known as autoboxing and object into an primitve is unboxing.
 
-Java is an object-oriented programming language, so we need to deal with objects many times like in Collections, Serialization, Synchronization, etc. Let us see the different scenarios, where we need to use the wrapper classes.
+Java is an object-oriented programming language, so we need to deal with objects many times like in Collections, Serialization, Synchronization, etc. 
 
-Change the value in Method: Java supports only call by value. So, if we pass a primitive value, it will not change the original value. But, if we convert the primitive value in an object, it will change the original value.
-Serialization: We need to convert the objects into streams to perform the serialization. If we have a primitive value, we can convert it in objects through the wrapper classes.
-Synchronization: Java synchronization works with objects in Multithreading.
-java.util package: The java.util package provides the utility classes to deal with objects.
-Collection Framework: Java collection framework works with objects only. All classes of the collection framework (ArrayList, LinkedList, Vector, HashSet, LinkedHashSet, TreeSet, PriorityQueue, ArrayDeque, etc.) deal with objects only.
+**scenarios, where we need to use the wrapper classes:**
 
+**Change the value in Method:** Java supports only call by value. So, if we pass a primitive value, it will not change the original value. But, if we convert the primitive value in an object, it will change the original value.
+
+**Serialization:** We need to convert the objects into streams to perform the serialization. If we have a primitive value, we can convert it in objects through the wrapper classes.
+
+**Synchronization:** Java synchronization works with objects in Multithreading.
+
+**java.util package:** The java.util package provides the utility classes to deal with objects.
+Collection Framework: Java collection framework works with objects only. 
 
 
 <table class="ws-table-all notranslate">
@@ -53,3 +57,48 @@ Collection Framework: Java collection framework works with objects only. All cla
 
 </tbody>
 </table>
+
+**Autoboxing**
+
+The automatic conversion of primitive data type into its corresponding wrapper class is known as autoboxing, for example, byte to Byte, char to Character, int to Integer, long to Long, float to Float, boolean to Boolean etc.
+
+**Example: Primitive to Wrapper**
+
+```java
+//Autoboxing example of int to Integer  
+public class WrapperExample1{  
+public static void main(String args[]){  
+//Converting int into Integer  
+int a=20;  
+Integer i=Integer.valueOf(a);//converting int into Integer explicitly  
+Integer j=a;//autoboxing, now compiler will write Integer.valueOf(a) internally  
+  
+System.out.println(a+" "+i+" "+j);  
+}}  
+```
+
+Output:
+
+20 20 20
+
+**Unboxing**
+
+The automatic conversion of wrapper type into its corresponding primitive type is known as unboxing. It is the reverse process of autoboxing. Since Java 5, we do not need to use the intValue() method of wrapper classes to convert the wrapper type into primitives.
+
+Wrapper class Example: Wrapper to Primitive
+
+```java
+//Unboxing example of Integer to int  
+public class WrapperExample2{    
+public static void main(String args[]){    
+//Converting Integer to int    
+Integer a=new Integer(3);    
+int i=a.intValue();//converting Integer to int explicitly  
+int j=a;//unboxing, now compiler will write a.intValue() internally    
+    
+System.out.println(a+" "+i+" "+j);    
+}}    
+```
+
+Output:
+3 3 3
