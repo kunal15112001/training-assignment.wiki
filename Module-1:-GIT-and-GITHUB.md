@@ -75,7 +75,7 @@ In either case, you can start working on a Git repository.
 
 To initialize empty git repository:
 
-**git init: **This command is used to initialize an empty repository in git.
+**git init:** This command is used to initialize an empty repository in git.
 
 ![image](https://user-images.githubusercontent.com/109821019/220330859-9acf9364-9be8-413e-9867-fa56164abdd1.png)
 
@@ -134,7 +134,7 @@ Passing this option will modify the last commit message.
 4. **Staged:** After adding files to git it is available in staged area.
    ![image](https://user-images.githubusercontent.com/109821019/220323337-9ad31d97-ac2e-4115-8aab-4613548c8706.png)
 
-## git.ignore
+## .gitignore
 
 The term "ignore" is used to specify intentionally untracked files that Git should ignore. It doesn't affect the Files that already tracked by Git. Sometimes you don't want to send the files to Git service like GitHub. We can specify files in Git to ignore.
 we have to write *.file extension in .gitignore file.
