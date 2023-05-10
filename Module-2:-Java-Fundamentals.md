@@ -489,28 +489,12 @@ public class OperatorExample {
 
 ### Logical Operators
 Logical operators are used to check whether an expression is true or false. They are used in decision making.
-<tbody>
-			<tr>
-				<th>Operator</th>
-				<th>Example</th>
-				<th>Meaning</th>
-			</tr>
-			<tr>
-				<td><code>&amp;&amp;</code> (Logical AND)</td>
-				<td>expression1 <strong>&amp;&amp;</strong> expression2</td>
-				<td><code>true</code> only if both <var>expression1</var> and <var>expression2</var> are <code>true</code></td>
-			</tr>
-			<tr>
-				<td><code>||</code> (Logical OR)</td>
-				<td>expression1 <strong>||</strong> expression2</td>
-				<td><code>true</code> if either <var>expression1</var> or <var>expression2</var> is <code>true</code></td>
-			</tr>
-			<tr>
-				<td><code>!</code> (Logical NOT)</td>
-				<td><strong>!</strong>expression</td>
-				<td><code>true</code> if <var>expression</var> is <code>false</code> and vice versa</td>
-			</tr>
-		</tbody>
+
+Logical AND && - True only if both expression1 and expression2 are true.
+
+Logical OR || - true if either expression1 or expression2 is true
+
+Logical NOT ! - true</code> if expression is false and vice versa
 
 Example:
 
