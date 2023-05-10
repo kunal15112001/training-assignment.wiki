@@ -217,8 +217,9 @@ Instance Initializer block is used to initialize the instance data member. It ru
 
 **Arrays, Enums**
 Arrays are used in Java to store a collection of elements of the same type. Arrays in Java are objects, and they can be of any primitive or reference type. 
-There are two types of array.
-Single Dimensional Array
+There are two types of array:-
+
+**Single Dimensional Array**
 
 ![image](https://user-images.githubusercontent.com/109821019/223327981-ee493a96-b3a2-4753-b544-447f3d7a5ed3.png)
 
