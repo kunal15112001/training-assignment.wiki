@@ -147,23 +147,28 @@ Example:
 
 
 
-Declarations and Access Controls
-In Java, declarations and access controls are used to specify the visibility and scope of various components of a program, such as classes, interfaces, methods, and variables.
+## Declarations and Access Controls
 
-The access modifiers in Java specifies the accessibility or scope of a field, method, constructor, or class. We can change the access level of fields, constructors, methods, and class by applying the access modifier on it.
+In Java, declarations and access control are used to specify how variables, methods, and classes can be accessed or used in a program.
+A declaration is a statement that creates a variable, constant, or method in a program.
 
-There are four types of Java access modifiers:
+**Access Controls:**
 
-Private: The access level of a private modifier is only within the class. It cannot be accessed from outside the class.
-Default: The access level of a default modifier is only within the package. It cannot be accessed from outside the package. If you do not specify any access level, it will be the default.
-Protected: The access level of a protected modifier is within the package and outside the package through child class. If you do not make the child class, it cannot be accessed from outside the package.
-Public: The access level of a public modifier is everywhere. It can be accessed from within the class, outside the class, within the package and outside the package.
+The access Controls in Java specifies the accessibility or scope of a field, method, constructor, or class. We can change the access level of fields, constructors, methods, and class by applying the access modifier on it.
+
+**There are four types of Java access modifiers:**
+
+**Private:** The access level of a private modifier is only within the class. It cannot be accessed from outside the class.
+**Default:** The access level of a default modifier is only within the package. It cannot be accessed from outside the package. If you do not specify any access level, it will be the default.
+**Protected:** The access level of a protected modifier is within the package and outside the package through child class. If you do not make the child class, it cannot be accessed from outside the package.
+**Public:** The access level of a public modifier is everywhere. It can be accessed from within the class, outside the class, within the package and outside the package.
+
 Example:
 
 ![image](https://user-images.githubusercontent.com/109821019/223326481-718c59e7-d6cd-4703-a6ae-fc1b0b432699.png)
 
 
-Declare Classes
+**Declare Classes**
 In Java, a class is a blueprint or template for creating objects that define the properties and behaviors of the objects. A class can contain fields, methods, constructors, and other components that define its behavior. To declare a class in Java, use the class keyword followed by the class name.
 
 Example:
@@ -171,7 +176,7 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223326572-2b678bf2-444d-418e-a54a-e08a0a85edba.png)
 
 
-Declare Interfaces
+**Declare Interfaces**
 In Java, an interface is a collection of abstract methods and constants that define a contract between two or more components of a program. Interfaces are used to establish a common protocol that components can use to communicate with each other. To declare an interface in Java, use the interface keyword followed by the interface name.
 
 Example:
@@ -179,7 +184,7 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223326614-0b941ec2-6e7a-43cc-9b80-442495499774.png)
 
 
-Declare Class Members
+**Declare Class Members**
 In Java, class members are the variables, methods, constructors, and other components that define the behavior of a class. Class members can be declared using various access modifiers, such as public, private, and protected.
 
 Example:
@@ -187,7 +192,7 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223326682-120e960b-6e77-4a78-aa58-a71167fafd9c.png)
 
 
-Constructors, Deconstructors
+**Constructors, Deconstructors**
 In Java, a constructor is a special method that is used to initialize objects of a class. Constructors are called when an object is created and can be used to set the initial values of the object's fields. Java does not have a built-in deconstructor, but it does have a garbage collector that automatically frees memory when an object is no longer needed.
 
 Example:
@@ -195,7 +200,7 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223326747-fbfe022d-7d9a-4fb5-b5e9-8983bb0fd2dc.png)
 
 
-Access Modifiers (Public, Private, Protected)
+**Access Modifiers (Public, Private, Protected)**
 In Java, access modifiers are used to control the visibility and accessibility of class members. The three access modifiers in Java are public, private, and protected. Public members are accessible to all classes, private members are only accessible within the same class, and protected members are accessible within the same package and in subclasses.
 
 Example:
@@ -203,11 +208,11 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223326860-13ac5069-7dca-4f46-b75f-9432bb17ab2f.png)
 
 
-Initialization Blocks
+**Initialization Blocks**
 Instance Initializer block is used to initialize the instance data member. It run each time when object of the class is created.
 
 
-Arrays, Enums
+**Arrays, Enums**
 Arrays are used in Java to store a collection of elements of the same type. Arrays in Java are objects, and they can be of any primitive or reference type. 
 There are two types of array.
 Single Dimensional Array
@@ -215,7 +220,7 @@ Single Dimensional Array
 ![image](https://user-images.githubusercontent.com/109821019/223327981-ee493a96-b3a2-4753-b544-447f3d7a5ed3.png)
 
 
-Multidimensional Array
+**Multidimensional Array**
 
 int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
 
@@ -225,7 +230,7 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223328324-23075a3e-1279-42e9-87d8-64780d69ebd9.png)
 
 
-Naming Conventions
+**Naming Conventions**
 Naming conventions are important in Java to make code more readable and maintainable. In general, class names should start with a capital letter, and variable and method names should start with a lowercase letter. Also, names should be descriptive and avoid abbreviations.
 
 Example:
