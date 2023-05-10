@@ -6,10 +6,10 @@ Java is a Popular programming language developed in year 1995 by Sun Microsystem
 
 ## Features of java
 1. Simple and Familiar
-Java language is simple to learn, understand, read, and write. Java programs are easy to create and implement compared to other programming languages such as C and C++.
+Java language is simple to learn, understand, read, and write. Java contains the same syntax as C, and C++, so the programmers who are switching to Java will not face any problems.
 
 2. Object-Oriented
-Java is a fully object-oriented language, unlike C++ which is semi object-oriented. It supports every OOP concept such as Abstraction, Encapsulation, Inheritance, Polymorphism. Java programs are developed using classes and objects. Another notable feature is that in Java the main() function is defined under a class.
+Java is an Object Oriented Programming Language, which means in Java everything is written in terms of classes and objects. Another notable feature is that in Java the main() function is defined under a class.
 
 3. Platform Independent
 Java’s platform independence means that Java programs compiled on one machine or operating system can be executed on any other machine or operating system without modifications. Java supports WORA (Write Once, Run Anywhere), which means that programmers can develop applications in one operating system and run on any other without any modification.
