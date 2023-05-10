@@ -53,7 +53,7 @@ To execute: | java Simple
 
 Data types are divided into two groups:
 
-Primitive data types - includes byte, short, int, long, float, double, boolean and char
+**Primitive data types -** includes byte, short, int, long, float, double, boolean and char
 
 <table class="ws-table-all notranslate">
 <tbody><tr>
@@ -108,13 +108,13 @@ storing 15 decimal digits</td>
 </tbody>
 </table>
 
-Non-primitive data types - such as Strings, Arrays, Classes, Interface etc.
+**Non-primitive data types -** such as Strings, Arrays, Classes, Interface etc.
 
 Non-primitive data types are called reference types because they refer to objects.
 
 The main difference between primitive and non-primitive data types are:
 
-Primitive types are predefined (already defined) in Java. Non-primitive types are created by the programmer and is not defined by Java (except for String).
+Primitive types are already defined in Java. Non-primitive types are created by the programmer and is not defined by Java (except for String).
 Non-primitive types can be used to call methods to perform certain operations, while primitive types cannot.
 A primitive type has always a value, while non-primitive types can be null.
 A primitive type starts with a lowercase letter, while non-primitive types starts with an uppercase letter.
@@ -125,10 +125,10 @@ Type casting is when you assign a value of one primitive data type to another ty
 
 In Java, there are two types of casting:
 
-Widening Casting (automatically) - converting a smaller type to a larger type size
+**Widening Casting (automatically) -** converting a smaller type to a larger type size
 byte -> short -> char -> int -> long -> float -> double
 
-Narrowing Casting (manually) - converting a larger type to a smaller size type
+**Narrowing Casting (manually) -** converting a larger type to a smaller size type
 double -> float -> long -> int -> char -> short -> byte
 
 ### Widening Casting
