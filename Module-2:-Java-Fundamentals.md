@@ -233,8 +233,61 @@ Example:
 ![image](https://user-images.githubusercontent.com/109821019/223328324-23075a3e-1279-42e9-87d8-64780d69ebd9.png)
 
 
-**Naming Conventions**
-Naming conventions are important in Java to make code more readable and maintainable. In general, class names should start with a capital letter, and variable and method names should start with a lowercase letter. Also, names should be descriptive and avoid abbreviations.
+**Naming Conventions:**
+
+Naming conventions are important in Java to make code more readable and maintainable. 
+
+**Class:** It should start with the uppercase letter.
+It should be a noun such as Color, Button, System, Thread, etc.
+
+```java
+public class Employee
+{
+//code snippet
+}
+```
+
+**Interface:** It should start with the uppercase letter.
+It should be an adjective such as Runnable, ActionListener.
+
+
+```java
+interface Printable
+{
+//code snippet
+}
+```
+
+**Method:** It should start with lowercase letter.
+It should be a verb such as main(), print(), println().
+If the name contains multiple words, start it with a lowercase letter followed by an uppercase letter such as actionPerformed().	
+
+```java
+class Employee
+{
+// method
+void draw()
+{
+//code snippet
+}
+}
+```
+
+**Variable:** It should start with a lowercase letter such as name, address.
+It should not start with the special characters like & (ampersand), $ (dollar), _ (underscore).
+If the name contains multiple words, start it with the lowercase letter followed by an uppercase letter such as firstName, lastName.
+
+Avoid using one-character variables such as x, y, z.	
+
+```java
+class Employee
+{
+// variable
+int id;
+//code snippet
+}
+```
+
 
 Example:
 
