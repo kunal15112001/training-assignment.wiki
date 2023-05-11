@@ -21,7 +21,7 @@ class OuterClass {
 * Code Optimization: It requires less code to write.
 ### Types of Inner class
 
-There are two types of nested classes you can create in Java.
+There are Four types of nested classes you can create in Java.
 
 * **Non-static nested class (inner class):** 
 
