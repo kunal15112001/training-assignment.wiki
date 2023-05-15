@@ -30,5 +30,4 @@ JSON Representation:
 }
 ```
 
-WHY JOLT?
-
+### WHY JOLT?
