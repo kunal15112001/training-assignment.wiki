@@ -127,5 +127,26 @@ output will be: 13
 
 ### Lazy Evaluation
 
-Lazy evaluation is an evaluation strategy which holds the evaluation of an expression until its value is needed.It avoids repeated evaluation. 
-It this expressions are evaluated only when they are actually required in program. this Optimize the program that may have expressions that are computationally expensive. It is also called as call-by-need
+Lazy evaluation is an evaluation strategy which holds the evaluation of an expression until its value is needed. It avoids repeated evaluation. 
+In this expressions are evaluated only when they are actually required in program. This Optimize the program that may have expressions that are computationally expensive. It is also called as call-by-need.
+
+Example:
+
+```JavaScript
+function lazyAdd(a, b) {
+  return function() {
+    console.log("Calculating..");
+    return a + b;
+  };
+}
+const result = lazyAdd(2, 3);
+console.log(result()); // prints "Calculating.." and "5"
+console.log(result()); // prints "Calculating.." and "5"
+
+Define a function called lazyAdd that takes two arguments a and b and returns a function that adds them together. However, instead of immediately returning the sum of a and b, the returned function includes a console log statement to indicate that it is calculating the result.
+
+When we call lazyAdd with the values 2 and 3, it returns a function that adds them together and logs a message. We then store this function in a variable called result.
+
+When we first call result, the function calculates the sum of 2 and 3 and logs the message "Calculating..". It then returns the value 5. Since the function has already been evaluated and the result has been cached, calling it again simply returns the cached result without re computing it.
+
+This demonstrates how lazy evaluation can be used to delay the evaluation of a function until it is actually needed, improving the efficiency of the code.
