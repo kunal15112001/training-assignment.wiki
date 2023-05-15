@@ -31,3 +31,9 @@ JSON Representation:
 ```
 
 ### WHY JOLT?
+
+* Easy-to-use JSON-to-JSON transformation: Jolt provides a simple way to transform one JSON structure into another, using a declarative JSON specification.
+
+* Performance: Jolt is designed to be fast and efficient, making it suitable for use in high-performance applications.
+
+* Compatibility: Jolt is compatible with a wide range of JSON data formats, making it easy to work with data from different sources
