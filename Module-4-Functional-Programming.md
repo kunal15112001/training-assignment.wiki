@@ -51,7 +51,7 @@ Pure Functions are preferred in functional programming because
 * They are easier to reason about, test and maintain.
 * Pure functions have no side effects and always produce the same output for the same input.
 * Pure functions are more composable, allowing for the creation of complex functions without worrying about side effects or unexpected interactions with 
-  other parts of the program.**
+  other parts of the program.
 
 ### Recursion 
 There are no “for” or “while” loop in functional languages. Iteration in functional languages is implemented through recursion. Recursive functions repeatedly call themselves, until it reaches the base case. It solves problems by breaking into Problems in Sub problems.
