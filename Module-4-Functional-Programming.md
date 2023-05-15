@@ -48,8 +48,8 @@ In functional programming, pure functions are preferred because they are easier 
 
 Pure Functions are preferred in functional programming because
 
-* They are easier to reason about, test and maintain.**
-* Pure functions have no side effects and always produce the same output for the same input.**
+* They are easier to reason about, test and maintain.
+* Pure functions have no side effects and always produce the same output for the same input.
 * Pure functions are more composable, allowing for the creation of complex functions without worrying about side effects or unexpected interactions with 
   other parts of the program.**
 
@@ -114,7 +114,7 @@ function multiplyByTwo(x) {
 }
 
 function addThree(x) {
-  return x* 2;
+  return x + 3;
 }
 
 const multiplyByTwoandaddThree = function(x)
