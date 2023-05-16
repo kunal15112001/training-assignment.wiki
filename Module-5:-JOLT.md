@@ -180,56 +180,120 @@ output.json
 input.json
 
 ```
+{
+  "customer": {
+    "name": "Kunal",
+    "age": "23",
+    "birthDate": "15/11/2001"
+  }
+}
 ```
 
 spec.json
 
 ```
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "customer": {
+        "birthDate": ""
+      }
+    }
+  }
+]
 ```
 
 output.json
 
 ```
+{
+  "customer" : {
+    "name" : "Kunal",
+    "age" : "23"
+  }
+}
 ```
 
-* **sort**
+* **sort:** sort is used to sort fields and objects in a JSON in alphabetical order. Only the fields and objects' names are ordered and not their values.
 
 **Example of sort:**
 
 input.json
 
 ```
+{
+  "customer": {
+    "name": "Kunal",
+    "location": "Dewas"
+  }
+}
 ```
 
 spec.json
 
 ```
+[
+  {
+    "operation": "sort"
+  }
+]
 ```
 
 output.json
 
 ```
+{
+  "customer" : {
+    "location" : "Dewas",
+    "name" : "Kunal"
+  }
+}
 ```
 
+* **cardinality:** It is used to transform simple fields and objects into lists of objects and vice-versa. we transform a list of objects to a simple field or object, only the first element of the list will be considered.
 
-* **cardinality**
-
-**Example of cardinality**
+**Example of cardinality to convert object to list**
 
 input.json
 
 ```
+{
+  "products": {
+    "name": "Mobile",
+    "id": "123",
+    "value": 2
+  }
+}
 ```
 
 spec.json
 
 ```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "MANY"
+    }
+  }
+]
 ```
 
 output.json
 
 ```
+{
+  "products" : [ {
+    "name" : "Mobile",
+    "id" : "123",
+    "value" : 2
+  } ]
+}
+
 ```
+
+**Example of cardinality to convert object to list**
 
 
 * **modify-default-beta**
