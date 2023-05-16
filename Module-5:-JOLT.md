@@ -17,29 +17,28 @@ JSON Representation:
 }
 ```
 
-
 **JSON Example**
 
 ```JSON
 {
-  "first_name" : "Sammy",
-  "last_name" : "Shark",
-  "location" : "Ocean",
+  "first_name" : "KUNAL",
+  "last_name" : "BHADE",
+  "location" : "DEWAS",
   "online" : true,
-  "followers" : 987 
+  "followers" : 150
 }
 ```
 
 ### WHY JOLT?
 
-Problems Jolt solve:
+Code changes required to transform JSON into desired JSON structure.
 
-Numerous code changes required to transform retrieved JSON into desired JSON structure.
 Complex approach for JSON to JSON transform. 
 
 **To Transform JSON to JSON, general approaches were:**
-1. JSON -> XML -> XSLT or STX -> XML -> JSON
-2. Write a Template (Velocity, FreeMarker, etc) that take hydrated JSON input and write textual JSON output.
+
+1. JSON -> XML -> XSLT or STX -> XML -> JSON 
+2. Write a Template Velocity, FreeMarker, etc that take hydrated JSON input and write textual JSON output.
 3. Write custom Java.
 
 These approaches were complex and complicated.
