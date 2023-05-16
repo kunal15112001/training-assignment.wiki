@@ -79,6 +79,7 @@ JOLT contains the following types of operation also called Transformation:
 
 **modify-overwrite-beta**
 
+
 * **Shift:** The shift operation is one of the most commonly used operations in Jolt. It allows to restructure JSON by shifting data from input tree to the output tree.
 
 **Example of shift:**
