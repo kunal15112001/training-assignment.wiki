@@ -132,6 +132,8 @@ output.json
 
 * **default operation:** default operation is used to add new fields or objects in a JSON if they don't already exist. It is useful when you want to ensure that a field is present in the output JSON, even if it is missing in the input.
 
+**Example of default:**
+
 Input.json
 
 ```
@@ -171,13 +173,100 @@ output.json
 }
 ```
 
-* **remove:**
+* **remove:** It is Used to remove fields or objects from a JSON. Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
+
+**Example of remove:**
+
+input.json
+
+```
+```
+
+spec.json
+
+```
+```
+
+output.json
+
+```
+```
 
 * **sort**
 
+**Example of sort:**
+
+input.json
+
+```
+```
+
+spec.json
+
+```
+```
+
+output.json
+
+```
+```
+
+
 * **cardinality**
 
+**Example of cardinality**
+
+input.json
+
+```
+```
+
+spec.json
+
+```
+```
+
+output.json
+
+```
+```
+
+
 * **modify-default-beta**
+**Example of modify-default-beta:**
+
+input.json
+
+```
+```
+
+spec.json
+
+```
+```
+
+output.json
+
+```
+```
+
 
 * **modify-overwrite-beta**
+
+**Example of modify-overwrite-beta**
+
+input.json
+
+```
+```
+
+spec.json
+
+```
+```
+
+output.json
+
+```
+```
 
