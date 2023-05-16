@@ -173,7 +173,7 @@ output.json
 }
 ```
 
-* **remove:** It is Used to remove fields or objects from a JSON. Its use consists in navigating the input JSON structure to the desired level and informing the field to be removed.
+* **remove:** It is used to remove fields or objects from a JSON. It is use in navigating the input JSON structure to the desired level and informing the field to be removed.
 
 **Example of remove:**
 
@@ -290,47 +290,150 @@ output.json
     "value" : 2
   } ]
 }
-
 ```
 
-**Example of cardinality to convert object to list**
-
-
-* **modify-default-beta**
-**Example of modify-default-beta:**
+**Example of cardinality to convert list object to object**
 
 input.json
 
 ```
+{
+  "products": [
+    {
+      "name": "Mobile",
+      "id": "1A",
+      "value": 3
+    },
+    {
+      "name": "Computer",
+      "id": "4B",
+      "value": 2
+    }
+  ]
+}
 ```
 
 spec.json
 
 ```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "ONE"
+    }
+  }
+]
 ```
 
 output.json
 
 ```
+{
+  "products" : {
+    "name" : "Mobile",
+    "id" : "1A",
+    "value" : 3
+  }
+}
+```
+
+* **modify-default-beta:** The modify-default-beta operation is used to set a default value for a key if the key is not present in the JSON data.
+
+**Example of modify-default-beta:**
+
+input.json
+
+```
+{
+  "customer": [
+    {
+      "name": "Kunal",
+      "age": 23
+    },
+    {
+      "name": "Aman",
+      "age": 2
+    }
+  ]
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "modify-default-beta",
+    "spec": {
+      "customer": {
+        "*": {
+          "location": "Indore"
+        }
+      }
+    }
+  }
+]
+
+```
+
+output.json
+
+```
+{
+  "customer" : [ {
+    "name" : "Kunal",
+    "age" : 23,
+    "location" : "Indore"
+  }, {
+    "name" : "Aman",
+    "age" : 2,
+    "location" : "Indore"
+  } ]
+}
 ```
 
 
-* **modify-overwrite-beta**
+* **modify-overwrite-beta:** The modify-overwrite-beta operation is used to modify the value of a key in the JSON data. If 1field exists it changes the Field value to new one.
 
 **Example of modify-overwrite-beta**
 
 input.json
 
 ```
+{
+  "user": {
+    "name": "Kunal",
+    "age": 23
+  }
+}
 ```
 
 spec.json
 
 ```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "user": {
+        "name": "Aman",
+        "age": 20,
+        "marks": 70
+      }
+    }
+  }
+]
 ```
 
 output.json
 
 ```
+{
+  "user" : {
+    "name" : "Aman",
+    "age" : 20,
+    "marks" : 70
+  }
+}
 ```
-
