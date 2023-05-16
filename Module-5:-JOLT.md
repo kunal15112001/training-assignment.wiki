@@ -611,23 +611,64 @@ output.json
 
 ### 4. Hash #
 
+If used in LHS, it has the function of entering values ​​manually in the output JSON.
+In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 
+Usage: LHS and RHS
+
+Operations: shift
 
 input.json
 
-```
 
+```
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
 ```
 
 spec.json
 
 ```
-
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "products": {
+        "*": {
+          "code": "products[#2].code",
+          "value": "products[#2].value"
+        }
+      }
+    }
+  }
+]
 ```
 
 output.json
 
 ```
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
 ```
 
 ### 5. Pipe |
