@@ -38,28 +38,146 @@ Complex approach for JSON to JSON transform.
 **To Transform JSON to JSON, general approaches were:**
 
 1. JSON -> XML -> XSLT or STX -> XML -> JSON 
-2. Write a Template Velocity, FreeMarker etc that take hydrated JSON input and write textual JSON output.
+2. Write a Template Velocity, FreeMarker etc that take hydrated JSON(it can be easily manipulated and accessed using programming language-specific syntax and functions)input and write textual JSON output.
 3. Write custom Java.
 
 ### Advantages
 * Easy to use and understand.
-* Jolt is designed to be fast and efficient, making it suitable for use in high-performance applications. It is optimized for handling large JSON data.
+* It minimize code change in java as it using transformations.
+* Jolt is designed to be fast and efficient, It is optimized for handling large JSON data.
 * Jolt have Active Community support.
 
 ### Drawbacks:
-* JOLT can require significant amounts of memory, particularly when transforming large JSON datasets or using complex transformation logic. This can be a challenge for users working with limited memory resources or running JOLT on systems with low memory capacity.
-
+* JOLT can requires Large amounts of memory while transforming large JSON datasets so it is challenging for users working with systems with low memory capacity.
+* More work for Garbage collector due to transformation.
 
 ### Alternatives
 
 **Some other interesting JSON manipulation tools are:**
 
-**jq:** JQ is written in C language. It is a command line tool by **Stedolan** to extract data from JSON files.
+**jq:** JQ is written in C. It is a command-line for processing and transforming JSON data. It provides a simple, powerful, and flexible way to manipulate JSON data. It uses filter, map, and transform JSON data.
 
-**JsonPath:** Extract data from JSON using XPATH like syntax.
+**JsonPath:** JSONPath is a query language for JSON data that allows you to extract data from JSON documents. It Extract data from JSON using XPATH like syntax. it uses a dot notation syntax to navigate through the JSON data and extract the required data.
 
-**JsonSurfer:** Streaming JsonPath processor dedicated to processing big and complicated JSON data.
+**JsonSurfer:** JsonSurfer is a Java-based library that provides a simple way to extract data from JSON documents. It is built on top of Jackson, which is a popular Java-based JSON processing library. It is stream based so it can handle large JSON efficiently without consuming too much memory.
 
-**Operations in JOLT:**
+## Operations in JOLT:
 
-* Shift: It copies data from input to the output tree.
+JOLT contains the following types of operation also called Transformation:
+
+**shift**
+
+**default**
+
+**remove**
+
+**sort**
+
+**cardinality**
+
+**modify-default-beta**
+
+**modify-overwrite-beta**
+
+* **Shift:** The shift operation is one of the most commonly used operations in Jolt. It allows to restructure JSON by shifting data from input tree to the output tree.
+
+**Example of shift:**
+
+input.json
+
+```
+{
+  "name": "Kunal",
+  "age": 23,
+  "address": {
+    "street": "MR-8",
+    "city": "Dewas"
+  }
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name": "firstName",
+      "age": "Age",
+      "address": {
+        "street": "location.street",
+        "city": "location.city"
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```
+{
+  "firstName" : "Kunal",
+  "Age" : 23,
+  "location" : {
+    "street" : "MR-8",
+    "city" : "Dewas"
+  }
+}
+```
+
+.dot notation is used to specify the path to the source and destination keys. The source key is specified on the left side of the colon, and the destination key is specified on the right side of the colon.
+
+
+* **default operation:** default operation is used to add new fields or objects in a JSON if they don't already exist. It is useful when you want to ensure that a field is present in the output JSON, even if it is missing in the input.
+
+Input.json
+
+```
+{
+  "customer": {
+    "name": "Kunal",
+    "age": 23
+  }
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "default",
+    "spec": {
+      "customer": {
+        "email": "kunalbhade2@gmail.com"
+      }
+    }
+  }
+]
+
+```
+
+output.json
+
+```
+{
+  "customer" : {
+    "name" : "Kunal",
+    "age" : 23,
+    "email" : "kunalbhade2@gmail.com"
+  }
+}
+```
+
+* **remove:**
+
+* **sort**
+
+* **cardinality**
+
+* **modify-default-beta**
+
+* **modify-overwrite-beta**
+
