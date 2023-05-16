@@ -438,3 +438,293 @@ output.json
   }
 }
 ```
+
+**LHS AND RHS operations**
+
+The LHS and RHS operations are used to specify the source and destination keys in the transformation specification.
+
+LHS
+The LHS operation is used to specify the source key in the transformation specification.
+
+RHS
+
+The RHS operation is used to specify the destination key in the transformation specification.
+
+All the JSON content before : will be LHS and after : will be RHS.
+
+One wildcard can have different functions depending on its use (LHS e RHS).
+
+
+## Wildcards in JOLT
+
+* Asterisk *
+* Ampersand &
+* At the rate @
+* Hash #
+* Pipe |
+* Dollar $
+
+
+### 1.Asterisk *
+
+The * wildcard is used to match any key in the JSON data. In a json object which consists numbers of key-value pairs, the * wildcard will match all the keys. It works something like looping through all the keys.
+
+Usage: LHS
+
+Operations: shift, remove, cardinality, modify-default-beta and modify-overwrite-beta
+
+Example of * :
+
+input.json
+
+```
+{
+  "user": {
+    "name": "Kunal",
+    "phone": "181111",
+    "email": "kunal@gmail.com",
+    "location": "Dewas"
+  }
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "user": {
+        "*": "user.&",
+        "name": "user.Firstname"
+      }
+    }
+  }
+]
+
+```
+
+output.json
+
+
+```
+{
+  "user" : {
+    "Firstname" : "Kunal",
+    "phone" : "181111",
+    "email" : "kunal@gmail.com",
+    "location" : "Dewas"
+  }
+}
+
+```
+
+
+### 2. Ampersand &
+
+It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
+
+Usage: RHS
+
+Operation: shift
+
+Example Of &
+
+input.json
+
+```
+{
+  "name": "Kunal",
+  "email": "kunal2@email.com",
+  "country": "India"
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "name": "customer.&",
+      "email": "customer.&"
+    }
+  }
+]
+
+```
+
+output.json
+
+```
+{
+  "customer" : {
+    "name" : "Kunal",
+    "email" : "kunal2@email.com"
+  }
+}
+```
+
+
+### 3. At the rate @
+
+References the value of a field or object contained in the input JSON
+
+Usage: LHS and RHS
+
+Operations: shift (LHS and RHS), modify-overwrite-beta (RHS) e modify-overwrite-beta (RHS).
+
+input.json
+
+```
+{
+  "key": "code",
+  "value": "123-ABC"
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+
+```
+
+output.json
+
+```
+{
+  "product" : {
+    "code" : "123-ABC"
+  }
+}
+```
+
+### 4. Hash #
+
+
+
+input.json
+
+```
+
+```
+
+spec.json
+
+```
+
+```
+
+output.json
+
+```
+```
+
+### 5. Pipe |
+
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
+
+Usage: LHS
+
+Operations: shift
+
+input.json
+
+```
+{
+  "user": [
+    {
+      "name": "Kunal",
+      "email": "kunalbhade2@gmail.com"
+    },
+    {
+      "fullName": "Gourav",
+      "email": "gourav@gmail.com"
+    }
+  ]
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "user": {
+        "*": {
+          "name|fullName": "user.name",
+          "email": "user.email"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```
+{
+  "user" : {
+    "name" : [ "Kunal", "Gourav" ],
+    "email" : [ "kunalbhade2@gmail.com", "gourav@gmail.com" ]
+  }
+}
+```
+
+### 6 Dollar $
+
+References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+
+Usage: LHS
+
+Operation: Shift
+
+input.json
+
+```
+{
+  "customer": {
+    "name": "kunal",
+    "age": 23,
+    "location": "Dewas"
+  }
+}
+```
+
+spec.json
+
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "*": {
+          "$": "customer[]"
+        }
+      }
+    }
+  }
+]
+```
+
+output.json
+
+```
+{
+  "customer" : [ "name", "age", "location" ]
+}
+```
