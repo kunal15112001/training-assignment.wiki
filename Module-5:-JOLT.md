@@ -38,24 +38,28 @@ Complex approach for JSON to JSON transform.
 **To Transform JSON to JSON, general approaches were:**
 
 1. JSON -> XML -> XSLT or STX -> XML -> JSON 
-2. Write a Template Velocity, FreeMarker, etc that take hydrated JSON input and write textual JSON output.
+2. Write a Template Velocity, FreeMarker etc that take hydrated JSON input and write textual JSON output.
 3. Write custom Java.
-
-These approaches were complex and complicated.
 
 ### Advantages
 * Easy to use and understand.
-* The Jolt library is designed to be easily extensible, allowing developers to add their own custom transformers and operations. This can make it easier to build more complex data processing pipelines and to handle specialized data formats.
 * Jolt is designed to be fast and efficient, making it suitable for use in high-performance applications. It is optimized for handling large JSON data.
-* Jolt have large Community support.
+* Jolt have Active Community support.
+
+### Drawbacks:
+* JOLT can require significant amounts of memory, particularly when transforming large JSON datasets or using complex transformation logic. This can be a challenge for users working with limited memory resources or running JOLT on systems with low memory capacity.
+
 
 ### Alternatives
 
 **Some other interesting JSON manipulation tools are:**
 
-**jq:** Awesome command line tool to extract data from JSON files
+**jq:** JQ is written in C language. It is a command line tool by **Stedolan** to extract data from JSON files.
 
 **JsonPath:** Extract data from JSON using XPATH like syntax.
 
 **JsonSurfer:** Streaming JsonPath processor dedicated to processing big and complicated JSON data.
 
+**Operations in JOLT:**
+
+* Shift: It copies data from input to the output tree.
