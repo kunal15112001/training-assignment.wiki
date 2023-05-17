@@ -11,7 +11,7 @@ JSON data is made up of key-value pairs, which are enclosed in curly braces and 
 
 JSON Representation:
 
-```JSON
+```json
 {
   "key" : "value"
 }
