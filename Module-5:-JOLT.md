@@ -65,19 +65,19 @@ Complex approach for JSON to JSON transform.
 
 JOLT contains the following types of operation also called Transformation:
 
-**shift**
+* **shift**
 
-**default**
+* **default**
 
-**remove**
+* **remove**
 
-**sort**
+* **sort**
 
-**cardinality**
+* **cardinality**
 
-**modify-default-beta**
+* **modify-default-beta**
 
-**modify-overwrite-beta**
+* **modify-overwrite-beta**
 
 
 * **Shift:** The shift operation is one of the most commonly used operations in Jolt. It allows to restructure JSON by shifting data from input tree to the output tree.
@@ -86,13 +86,14 @@ JOLT contains the following types of operation also called Transformation:
 
 input.json
 
-```
+```json
 {
-  "name": "Kunal",
-  "age": 23,
-  "address": {
-    "street": "MR-8",
-    "city": "Dewas"
+  "customer": {
+    "name": "Kunal",
+    "age": "23",
+    "address": "Mukherjee Nagar,111",
+    "state": "Madhya Pradesh",
+    "number": "84545-23456"
   }
 }
 ```
@@ -104,11 +105,12 @@ spec.json
   {
     "operation": "shift",
     "spec": {
-      "name": "firstName",
-      "age": "Age",
-      "address": {
-        "street": "location.street",
-        "city": "location.city"
+      "customer": {
+        "name": "customer.fullName",
+        "age": "customer.age",
+        "address": "customer.address.street",
+        "state": "customer.address.state",
+        "number": ["customer.phoneNumber", "customer.mobileNumber"]
       }
     }
   }
@@ -117,17 +119,20 @@ spec.json
 
 output.json
 
-```
+```json
 {
-  "firstName" : "Kunal",
-  "Age" : 23,
-  "location" : {
-    "street" : "MR-8",
-    "city" : "Dewas"
+  "customer" : {
+    "fullName" : "Kunal",
+    "age" : "23",
+    "address" : {
+      "street" : "Mukherjee Nagar,111",
+      "state" : "Madhya Pradesh"
+    },
+    "phoneNumber" : "84545-23456",
+    "mobileNumber" : "84545-23456"
   }
 }
 ```
-
 .dot notation is used to specify the path to the source and destination keys. The source key is specified on the left side of the colon, and the destination key is specified on the right side of the colon.
 
 
@@ -137,7 +142,7 @@ output.json
 
 Input.json
 
-```
+```json
 {
   "customer": {
     "name": "Kunal",
@@ -164,7 +169,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "customer" : {
     "name" : "Kunal",
@@ -180,7 +185,7 @@ output.json
 
 input.json
 
-```
+```json
 {
   "customer": {
     "name": "Kunal",
@@ -207,7 +212,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "customer" : {
     "name" : "Kunal",
@@ -222,7 +227,7 @@ output.json
 
 input.json
 
-```
+```json
 {
   "customer": {
     "name": "Kunal",
@@ -243,7 +248,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "customer" : {
     "location" : "Dewas",
@@ -258,7 +263,7 @@ output.json
 
 input.json
 
-```
+```json
 {
   "products": {
     "name": "Mobile",
@@ -283,7 +288,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "products" : [ {
     "name" : "Mobile",
@@ -297,7 +302,7 @@ output.json
 
 input.json
 
-```
+```json
 {
   "products": [
     {
@@ -329,7 +334,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "products" : {
     "name" : "Mobile",
@@ -345,7 +350,7 @@ output.json
 
 input.json
 
-```
+```json
 {
   "customer": [
     {
@@ -380,7 +385,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "customer" : [ {
     "name" : "Kunal",
@@ -401,7 +406,7 @@ output.json
 
 input.json
 
-```
+```json
 {
   "user": {
     "name": "Kunal",
@@ -429,7 +434,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "user" : {
     "name" : "Aman",
@@ -447,7 +452,6 @@ LHS
 The LHS operation is used to specify the source key in the transformation specification.
 
 RHS
-
 The RHS operation is used to specify the destination key in the transformation specification.
 
 All the JSON content before : will be LHS and after : will be RHS.
@@ -469,15 +473,15 @@ One wildcard can have different functions depending on its use (LHS e RHS).
 
 The * wildcard is used to match any key in the JSON data. In a json object which consists numbers of key-value pairs, the * wildcard will match all the keys. It works something like looping through all the keys.
 
-Usage: LHS
+**Usage:** LHS
 
-Operations: shift, remove, cardinality, modify-default-beta and modify-overwrite-beta
+**Operations:** shift, remove, cardinality, modify-default-beta and modify-overwrite-beta
 
-Example of * :
+**Example of * :**
 
 input.json
 
-```
+```json
 {
   "user": {
     "name": "Kunal",
@@ -508,7 +512,7 @@ spec.json
 output.json
 
 
-```
+```json
 {
   "user" : {
     "Firstname" : "Kunal",
@@ -525,15 +529,15 @@ output.json
 
 It uses the content of what is declared in the LHS to compose the structure of the output JSON, without the need to make this content explicit in the transformation.
 
-Usage: RHS
+**Usage:** RHS
 
-Operation: shift
+**Operation:** shift
 
-Example Of &
+**Example Of &**
 
 input.json
 
-```
+```json
 {
   "name": "Kunal",
   "email": "kunal2@email.com",
@@ -558,7 +562,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "customer" : {
     "name" : "Kunal",
@@ -572,13 +576,13 @@ output.json
 
 References the value of a field or object contained in the input JSON
 
-Usage: LHS and RHS
+**Usage:** LHS and RHS
 
-Operations: shift (LHS and RHS), modify-overwrite-beta (RHS) e modify-overwrite-beta (RHS).
+**Operations:** shift (LHS and RHS), modify-overwrite-beta (RHS) e modify-overwrite-beta (RHS).
 
 input.json
 
-```
+```json
 {
   "key": "code",
   "value": "123-ABC"
@@ -601,7 +605,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "product" : {
     "code" : "123-ABC"
@@ -614,14 +618,14 @@ output.json
 If used in LHS, it has the function of entering values ​​manually in the output JSON.
 In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
 
-Usage: LHS and RHS
+**Usage:** LHS and RHS
 
-Operations: shift
+**Operations:** shift
 
 input.json
 
 
-```
+```json
 {
   "products": [
     {
@@ -656,7 +660,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "products": [
     {
@@ -675,13 +679,13 @@ output.json
 
 It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.
 
-Usage: LHS
+**Usage:** LHS
 
-Operations: shift
+**Operations:** shift
 
 input.json
 
-```
+```json
 {
   "user": [
     {
@@ -716,7 +720,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "user" : {
     "name" : [ "Kunal", "Gourav" ],
@@ -729,13 +733,13 @@ output.json
 
 References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
 
-Usage: LHS
+**Usage:** LHS
 
-Operation: Shift
+**Operation:** Shift
 
 input.json
 
-```
+```json
 {
   "customer": {
     "name": "kunal",
@@ -764,7 +768,7 @@ spec.json
 
 output.json
 
-```
+```json
 {
   "customer" : [ "name", "age", "location" ]
 }
